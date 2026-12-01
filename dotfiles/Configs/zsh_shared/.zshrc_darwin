@@ -5,7 +5,6 @@ alias ll='ls -lhFG' # list files but better
 
 alias u='cd /etc/nix-darwin && git pull && r; cd -'
 
-alias publicip='curl -4 -s ifconfig.co'
 alias localip='ipconfig getifaddr en0'
 alias scannet='ifconfig | grep broadcast | arp -a'
 

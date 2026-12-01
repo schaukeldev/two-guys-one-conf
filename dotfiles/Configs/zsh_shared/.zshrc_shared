@@ -109,6 +109,8 @@ fi
 
 alias la='ll -A' # list *all* files but better
 
+alias publicip='curl -4 -s ifconfig.co'
+
 # --------------------------------------------------------------------------------------
 # functions
 
