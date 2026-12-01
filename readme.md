@@ -1,5 +1,5 @@
 ![NIX CONF](./manual-config/cover.png)
-shared fentsoft nix config. _why didn't they just get another cup..._ 😔✊
+shared schaukel nix config. _why didn't they just get another cup..._ 😔✊
 
 ### structure
 
@@ -106,7 +106,6 @@ for m4-mini, see the manual steps at the top of `hosts/m4-mini/default.nix`.
    ```
 
 3. put the secrets the config expects in place
-
    - lserver: samba credentials in `/etc/nixos/hosts/lserver/smb-secrets` (gitignored)
    - mini7: restic password in `/etc/restic-password`, and a `qnap-restic` host in
      `/root/.ssh/config`
@@ -170,7 +169,6 @@ or set the correct type `41` instead of `43`, maybe [automate it in the config](
 #### new guy
 
 1. create `guys/<guy>/default.nix` with
-
    - `environment.variables.TUCKR_CUSTOM_TARGETS = "<guy>";`
    - `my.git.userName` and `my.git.userEmail`, which also turn on commit signing
    - `my.ssh.authorizedKeys = import ./ssh-keys.nix;`
