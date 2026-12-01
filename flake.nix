@@ -28,8 +28,7 @@
           isDarwin = true;
         };
         modules =
-          [./modules/tuckr.nix]
-          ++ nixpkgs.lib.optional (guy != null) ./guys/${guy}/default.nix
+          nixpkgs.lib.optional (guy != null) ./guys/${guy}/default.nix
           ++ [
             ./modules/common.nix
             ./modules/darwin.nix
@@ -50,7 +49,6 @@
           isDarwin = false;
         };
         modules = [
-          ./modules/tuckr.nix
           ./guys/${guy}/default.nix
           ./modules/common.nix
           ./modules/nixos.nix
