@@ -14,7 +14,6 @@
 
   environment.systemPackages = with pkgs; [
     caddy
-    docker
   ];
 
   boot.kernelParams = ["consoleblank=20"];
