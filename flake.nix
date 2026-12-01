@@ -59,6 +59,11 @@
         ];
       };
   in {
+    # nix fmt
+    formatter = nixpkgs.lib.genAttrs ["aarch64-darwin" "x86_64-linux"] (
+      system: nixpkgs.legacyPackages.${system}.alejandra
+    );
+
     # host -> guy, rebuild with: sudo darwin-rebuild switch --flake ".#<host>"
     darwinConfigurations = builtins.mapAttrs (host: guy: mkDarwin {inherit host guy;}) {
       m2-air = "oskar";
