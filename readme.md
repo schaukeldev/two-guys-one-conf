@@ -23,10 +23,11 @@ machine that isn't in there yet, see "new host or guy" at the bottom first.
    softwareupdate --install-rosetta --agree-to-license
    ```
 
-2. install lix, answer **yes** to enabling flakes, then open a new terminal
+2. install nix with the official installer, then open a new terminal. the config turns on
+   flakes and takes over the nix install on the first switch
 
    ```sh
-   curl -sSf -L https://install.lix.systems/lix | sh -s -- install
+   sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install)
    ```
 
 3. clone the config to `/etc/nix-darwin` (the directory must be empty, add `-b <branch>` for a branch)
@@ -44,10 +45,12 @@ machine that isn't in there yet, see "new host or guy" at the bottom first.
    nix-darwin version pinned in `flake.lock`
 
    ```sh
-   sudo nix run --inputs-from . nix-darwin#darwin-rebuild -- switch --flake .#<host>
+   sudo nix --extra-experimental-features "nix-command flakes" \
+     run --inputs-from . nix-darwin#darwin-rebuild -- switch --flake .#<host>
    ```
 
-   if it aborts with "Unexpected files in /etc", rename each listed file and rerun, e.g.
+   if it aborts with "Unexpected files in /etc" (the installer writes some of them), rename each
+   listed file and rerun, e.g.
 
    ```sh
    sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin
