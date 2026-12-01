@@ -25,7 +25,12 @@
     lib.listToAttrs
   ];
 
-  # "owner/tap/name" brews and casks tap implicitly, so collect those too
+  # official taps are always trusted. third-party ones need trust since homebrew 7, and every
+  # pinned one only changes through a reviewed flake.lock bump, so trust them all
+  officialTaps = ["homebrew/core" "homebrew/cask"];
+  thirdPartyTaps = lib.subtractLists officialTaps (lib.attrNames tapInputs);
+
+  # "owner/tap/name" brews and casks name their tap, which must be pinned too
   tapOf = name: let
     parts = lib.splitString "/" name;
   in
@@ -34,9 +39,8 @@
     else null;
 
   entries = config.homebrew.brews ++ config.homebrew.casks;
-  implicitTaps = lib.remove null (map (entry: tapOf entry.name) entries);
-  taps = lib.unique (map (tap: tap.name) config.homebrew.taps);
-  missingTaps = lib.filter (tap: !(tapInputs ? ${tap})) taps;
+  usedTaps = map (tap: tap.name) config.homebrew.taps ++ lib.remove null (map (entry: tapOf entry.name) entries);
+  missingTaps = lib.unique (lib.filter (tap: !(tapInputs ? ${tap})) usedTaps);
 in {
   assertions = [
     {
@@ -65,9 +69,7 @@ in {
     # pinning homebrew-core also makes the brew wrapper set HOMEBREW_NO_INSTALL_FROM_API,
     # so installs come from the pinned tap instead of the live api
     mutableTaps = false;
-    taps =
-      lib.listToAttrs (map (tap: lib.nameValuePair tapInputs.${tap}.path tapInputs.${tap}.src)
-        (lib.filter (tap: tapInputs ? ${tap}) taps));
+    taps = lib.mapAttrs' (_: tap: lib.nameValuePair tap.path tap.src) tapInputs;
   };
 
   # pinned taps are a symlink into the store, a previously tapped directory blocks that.
@@ -94,7 +96,13 @@ in {
       upgrade = true;
     };
     brews = ["mas"];
-    # guys and hosts add their own taps on top of these
-    taps = ["homebrew/core" "homebrew/cask"] ++ implicitTaps;
+    # every pinned tap on every mac, brew bundle's cleanup rewrites the trust store from these
+    taps =
+      officialTaps
+      ++ map (name: {
+        inherit name;
+        trusted = true;
+      })
+      thirdPartyTaps;
   };
 }
