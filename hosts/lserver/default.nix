@@ -11,6 +11,8 @@
 
   my.username = "o";
   networking.hostName = "lserver";
+  # caddy, docker and samba all rely on open ports
+  networking.firewall.enable = false;
   networking.networkmanager.settings.connection."ipv6.addr-gen-mode" = 0;
 
   environment.systemPackages = with pkgs; [

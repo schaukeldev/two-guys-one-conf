@@ -1,8 +1,4 @@
-{
-  lib,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
     ./restic.nix
@@ -10,7 +6,6 @@
 
   my.username = "p";
   networking.hostName = "mini7";
-  networking.firewall.enable = lib.mkForce true;
 
   environment.systemPackages = with pkgs; [
     caddy
