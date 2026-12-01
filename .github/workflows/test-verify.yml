@@ -21,6 +21,8 @@ jobs:
   flake-check:
     name: Flake Check
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.hosts.outputs.matrix }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -29,42 +31,28 @@ jobs:
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
-        with:
-          extra_nix_config: |
-            experimental-features = nix-command flakes
 
       - name: Run flake check
         run: nix flake check --show-trace
 
+      # every configuration in the flake, linux ones build on ubuntu and darwin ones on macos
+      - name: List configurations
+        id: hosts
+        run: |
+          {
+            nix eval --json .#nixosConfigurations --apply builtins.attrNames \
+              | jq -c '.[] | {name: ., runner: "ubuntu-latest", attr: "nixosConfigurations.\(.).config.system.build.toplevel"}'
+            nix eval --json .#darwinConfigurations --apply builtins.attrNames \
+              | jq -c '.[] | {name: ., runner: "macos-26", attr: "darwinConfigurations.\(.).config.system.build.toplevel"}'
+          } | jq -sc '{include: .}' | sed 's/^/matrix=/' >> "$GITHUB_OUTPUT"
+
   build-configurations:
     name: Build ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
+    needs: flake-check
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - name: lserver
-            runner: ubuntu-latest
-            attr: nixosConfigurations.lserver.config.system.build.toplevel
-          - name: mini7
-            runner: ubuntu-latest
-            attr: nixosConfigurations.mini7.config.system.build.toplevel
-
-          - name: m2-air
-            runner: macos-26
-            attr: darwinConfigurations.m2-air.config.system.build.toplevel
-          - name: m2-air-p
-            runner: macos-26
-            attr: darwinConfigurations.m2-air-p.config.system.build.toplevel
-          - name: m3-pro
-            runner: macos-26
-            attr: darwinConfigurations.m3-pro.config.system.build.toplevel
-          - name: m4-mini
-            runner: macos-26
-            attr: darwinConfigurations.m4-mini.config.system.build.toplevel
-          - name: m4-pro
-            runner: macos-26
-            attr: darwinConfigurations.m4-pro.config.system.build.toplevel
+      matrix: ${{ fromJSON(needs.flake-check.outputs.matrix) }}
 
     steps:
       - name: Checkout
@@ -74,9 +62,6 @@ jobs:
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
-        with:
-          extra_nix_config: |
-            experimental-features = nix-command flakes
 
       - name: Build system
         run: nix build --print-build-logs ".#${{ matrix.attr }}"
