@@ -46,7 +46,7 @@ machine that isn't in there yet, see "new host or guy" at the bottom first.
 
    ```sh
    sudo nix --extra-experimental-features "nix-command flakes" \
-     run --inputs-from . nix-darwin#darwin-rebuild -- switch --flake .#<host>
+     run --inputs-from . "nix-darwin#darwin-rebuild" -- switch --flake ".#<host>"
    ```
 
    if it aborts with "Unexpected files in /etc" (the installer writes some of them), rename each
@@ -84,7 +84,7 @@ after that, in a new terminal:
 
 `r` finds the host through `SYSTEM_FLAKE`, which the config sets. on the work macs (host name
 differs from the flake attribute) the very first rebuild after pulling this needs
-`sudo darwin-rebuild switch --flake /etc/nix-darwin#<host>` once.
+`sudo darwin-rebuild switch --flake "/etc/nix-darwin#<host>"` once.
 
 for m4-mini, see the manual steps at the top of `hosts/m4-mini/default.nix`.
 
@@ -114,7 +114,7 @@ for m4-mini, see the manual steps at the top of `hosts/m4-mini/default.nix`.
 4. first switch
 
    ```sh
-   sudo nixos-rebuild switch --flake /etc/nixos#<host> \
+   sudo nixos-rebuild switch --flake "/etc/nixos#<host>" \
      --option experimental-features "nix-command flakes"
    ```
 
