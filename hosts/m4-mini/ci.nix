@@ -14,25 +14,11 @@
   pkgs,
   ...
 }: let
+  shared = import ./shared.nix {inherit config lib;};
+  inherit (shared) dockerGroup dockerDir dockerSocket;
+
   ciUser = "ci";
   ciHome = "/Users/${ciUser}";
-
-  dockerGroup = "docker-access";
-  sharedDockerDir = "/Users/Shared/docker";
-
-  # launchd agents don't get the login shell PATH, so ci jobs would miss nix/brew tools
-  servicePath = lib.concatStringsSep ":" [
-    "${config.homebrew.prefix}/bin"
-    "${config.homebrew.prefix}/sbin"
-    "/etc/profiles/per-user/${ciUser}/bin"
-    "/run/current-system/sw/bin"
-    "/nix/var/nix/profiles/default/bin"
-    "/usr/local/bin"
-    "/usr/bin"
-    "/bin"
-    "/usr/sbin"
-    "/sbin"
-  ];
 
   # system agents load in every gui session. these only do something in ci's: elsewhere they
   # exit 0 right away, and KeepAlive.SuccessfulExit = false stops launchd restarting them.
@@ -49,7 +35,7 @@
       exec ${command}
     ''}";
     serviceConfig = {
-      EnvironmentVariables.PATH = servicePath;
+      EnvironmentVariables.PATH = shared.servicePath ciUser;
       LimitLoadToSessionType = "Aqua";
       RunAtLoad = true;
       KeepAlive.SuccessfulExit = false;
@@ -84,9 +70,9 @@ in {
 
   system.activationScripts.postActivation.text = lib.mkAfter ''
     # docker relay socket lives here, only the docker-access group can reach it
-    mkdir -p ${sharedDockerDir}
-    chown ${ciUser}:${dockerGroup} ${sharedDockerDir}
-    chmod 770 ${sharedDockerDir}
+    mkdir -p ${dockerDir}
+    chown ${ciUser}:${dockerGroup} ${dockerDir}
+    chmod 770 ${dockerDir}
 
     # other accounts are in staff too, so keep o's home private
     chmod 700 ${config.my.home}
@@ -115,7 +101,7 @@ in {
   # relays docker desktop's per-user socket to one the docker-access group can use
   launchd.agents.ci-docker-relay = ciOnlyAgent "ci-docker-relay" (lib.escapeShellArgs [
     "${pkgs.socat}/bin/socat"
-    "UNIX-LISTEN:${sharedDockerDir}/docker.sock,fork,unlink-early,mode=660,group=${dockerGroup}"
+    "UNIX-LISTEN:${dockerSocket},fork,unlink-early,mode=660,group=${dockerGroup}"
     "UNIX-CONNECT:${ciHome}/.docker/run/docker.sock"
   ]);
 }

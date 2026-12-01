@@ -16,6 +16,8 @@
   pkgs,
   ...
 }: let
+  shared = import ./shared.nix {inherit config lib;};
+
   userHome = config.my.home;
   logDir = "${userHome}/Library/Logs";
   keyDir = "${userHome}/komodo/keys";
@@ -48,24 +50,12 @@
 
     exec ${periphery}/bin/periphery --config-path ${peripheryConfig}
   '';
-
-  # periphery runs git, docker and build tools, which aren't on launchd's default PATH
-  servicePath = lib.concatStringsSep ":" [
-    "${config.homebrew.prefix}/bin"
-    "/etc/profiles/per-user/${config.my.username}/bin"
-    "/run/current-system/sw/bin"
-    "/usr/local/bin"
-    "/usr/bin"
-    "/bin"
-    "/usr/sbin"
-    "/sbin"
-  ];
 in {
   # setgid, so files periphery creates keep the docker-access group and ci's docker can
   # read them
   system.activationScripts.postActivation.text = lib.mkAfter ''
     mkdir -p ${dockerData}
-    chown ${config.my.username}:docker-access ${rootDir} ${dockerData}
+    chown ${config.my.username}:${shared.dockerGroup} ${rootDir} ${dockerData}
     chmod 2770 ${rootDir} ${dockerData}
   '';
 
@@ -77,9 +67,10 @@ in {
     UserName = config.my.username;
     EnvironmentVariables = {
       HOME = userHome;
-      PATH = servicePath;
+      # periphery runs git, docker and build tools
+      PATH = shared.servicePath config.my.username;
       # ci's docker desktop, through the relay in ci.nix
-      DOCKER_HOST = "unix:///Users/Shared/docker/docker.sock";
+      DOCKER_HOST = "unix://${shared.dockerSocket}";
       # stacks use $DOCKER_DATA for volume paths, same as on lserver
       DOCKER_DATA = dockerData;
     };
