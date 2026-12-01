@@ -8,7 +8,8 @@
   owner = "uid=${user},gid=${config.users.users.${user}.group}";
   automountOpts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s";
   dfreeScript = pkgs.writeShellScript "dfree.sh" ''
-    ${pkgs.coreutils}/bin/df -k "$1" | ${pkgs.coreutils}/bin/tail -1 | ${pkgs.gawk}/bin/awk '{print $3" "$5}'
+    # samba wants "<total> <available>" in 1K blocks. -P keeps long device names on one line
+    ${pkgs.coreutils}/bin/df -Pk "$1" | ${pkgs.coreutils}/bin/tail -1 | ${pkgs.gawk}/bin/awk '{print $2" "$4}'
   '';
 in {
   environment.systemPackages = with pkgs; [
