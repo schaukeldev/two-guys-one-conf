@@ -145,7 +145,6 @@ in {
       pnpm
       ripgrep
       sops
-      stow
       tree
       tuckr
       unzip
