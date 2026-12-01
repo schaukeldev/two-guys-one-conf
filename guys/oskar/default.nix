@@ -18,78 +18,80 @@
     imagemagick
   ];
 
-  my =
-    {
-      git = {
-        userName = "vaaski";
-        userEmail = "admin@vaa.ski";
-      };
-
-      ssh.authorizedKeys = import ./ssh-keys.nix;
-    }
-    // lib.optionalAttrs isDarwin {
-      homebrew = {
-        taps = [
-          "tinygo-org/tools"
-        ];
-        brews = [
-          "anomalyco/tap/opencode-v2"
-          "cmake"
-          "dfu-util" # USB programmer
-          "esptool" # ESP8266 and ESP32 serial bootloader utility
-          "mole" # Mac cleaner
-          "opensc" # Tools and libraries for smart cards
-          "ruby"
-        ];
-        casks = [
-          "android-platform-tools"
-          "android-studio"
-          "audacity"
-          "bambu-studio"
-          "betterdisplay"
-          "bettertouchtool"
-          "blender"
-          "brave-browser"
-          "bruno"
-          "claude"
-          "claude-code"
-          "connectmenow"
-          "dbeaver-community"
-          "discord"
-          "displaylink"
-          "docker-desktop"
-          "finicky"
-          "handy"
-          "home-assistant"
-          "iina" # video player
-          "iterm2"
-          "linearmouse"
-          "macpacker"
-          "mullvad-vpn"
-          "naps2"
-          "obs"
-          "obsidian"
-          "opencode-desktop"
-          "prismlauncher"
-          "raspberry-pi-imager"
-          "raycast"
-          "readdle-spark"
-          "rectangle-pro"
-          "saffsanity/sill/sill"
-          "spotify"
-          "stats"
-          "steam"
-          "telegram-desktop"
-          "thaw@beta"
-          "utm"
-          "visual-studio-code"
-          "vorssaint"
-          "zed"
-        ];
-      };
+  my = {
+    git = {
+      userName = "vaaski";
+      userEmail = "admin@vaa.ski";
     };
+
+    ssh.authorizedKeys = import ./ssh-keys.nix;
+  };
 }
 // lib.optionalAttrs isDarwin {
+  homebrew = {
+    masApps = {
+      Xcode = 497799835;
+      WireGuard = 1451685025;
+    };
+    taps = [
+      "tinygo-org/tools"
+    ];
+    brews = [
+      "anomalyco/tap/opencode-v2"
+      "cmake"
+      "dfu-util" # USB programmer
+      "esptool" # ESP8266 and ESP32 serial bootloader utility
+      "mole" # Mac cleaner
+      "opensc" # Tools and libraries for smart cards
+      "ruby"
+    ];
+    casks = [
+      "android-platform-tools"
+      "android-studio"
+      "audacity"
+      "bambu-studio"
+      "betterdisplay"
+      "bettertouchtool"
+      "blender"
+      "brave-browser"
+      "bruno"
+      "claude"
+      "claude-code"
+      "connectmenow"
+      "dbeaver-community"
+      "discord"
+      "displaylink"
+      "docker-desktop"
+      "finicky"
+      "handy"
+      "home-assistant"
+      "iina" # video player
+      "iterm2"
+      "linearmouse"
+      "macpacker"
+      "mullvad-vpn"
+      "naps2"
+      "obs"
+      "obsidian"
+      "opencode-desktop"
+      "prismlauncher"
+      "raspberry-pi-imager"
+      "raycast"
+      "readdle-spark"
+      "rectangle-pro"
+      "saffsanity/sill/sill"
+      "spotify"
+      "stats"
+      "steam"
+      "telegram-desktop"
+      "thaw@beta"
+      "utm"
+      "visual-studio-code"
+      "vorssaint"
+      "zed"
+    ];
+  };
+
   launchd.user.agents.opencode.serviceConfig = {
     ProgramArguments = [
       "${config.homebrew.prefix}/bin/opencode"

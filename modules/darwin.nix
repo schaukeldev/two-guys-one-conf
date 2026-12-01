@@ -7,7 +7,7 @@
   ...
 }: let
   userHome = "/Users/${config.my.username}";
-  hasFinicky = lib.elem "finicky" config.my.homebrew.casks;
+  hasFinicky = lib.any (cask: cask.name == "finicky") config.homebrew.casks;
 
   # macos renames the mac on its own when another device answers for its bonjour name (a
   # stale record on a sleep proxy, or the mac seeing itself over ethernet and wi-fi), e.g.

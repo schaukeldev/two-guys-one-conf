@@ -9,7 +9,7 @@
     localHostName = "LMDT0024f8a63";
   };
 
-  my.homebrew.masApps = {
+  homebrew.masApps = {
     MicrosoftExcel = 462058435;
     MicrosoftOneNote = 784801555;
     MicrosoftOutlook = 985367838;
