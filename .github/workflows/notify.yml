@@ -18,6 +18,7 @@ jobs:
 
     steps:
       - name: Send message to Telegram
+        continue-on-error: true
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
@@ -75,7 +76,7 @@ jobs:
           ESCAPED_URL="$(escape_markdown_url "$COMMIT_URL")"
           ESCAPED_PUSHER="$(escape_markdown "$PUSHER")"
           ESCAPED_MESSAGE="$(escape_markdown "$COMMIT_MESSAGE" | sed 's/^/> /')"
-          COMMIT_DATA="$(curl -fsSL \
+          COMMIT_DATA="$(curl -fsSL --retry 3 --retry-delay 5 \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GITHUB_TOKEN" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
@@ -96,7 +97,8 @@ jobs:
             "$ESCAPED_PUSHER" \
             "$FILE_SECTION"
 
-          curl -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
+          curl -fsS --retry 3 --retry-delay 5 \
+            -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
             --data-urlencode "chat_id=$CHANNEL_ID" \
             --data-urlencode "text=$TEXT" \
             -d "parse_mode=MarkdownV2" \
