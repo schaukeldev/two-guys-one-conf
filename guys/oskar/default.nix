@@ -99,7 +99,7 @@
       "start"
     ];
     RunAtLoad = true;
-    StandardOutPath = "/Users/${config.my.username}/Library/Logs/opencode-launchagent.out.log";
-    StandardErrorPath = "/Users/${config.my.username}/Library/Logs/opencode-launchagent.err.log";
+    StandardOutPath = "${config.my.home}/Library/Logs/opencode-launchagent.out.log";
+    StandardErrorPath = "${config.my.home}/Library/Logs/opencode-launchagent.err.log";
   };
 }

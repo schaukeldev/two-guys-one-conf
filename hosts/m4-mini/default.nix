@@ -17,7 +17,7 @@
   pkgs,
   ...
 }: let
-  userHome = "/Users/${config.my.username}";
+  userHome = config.my.home;
   logDir = "${userHome}/Library/Logs";
 
   # novnc reads its default settings from defaults.json in the web root

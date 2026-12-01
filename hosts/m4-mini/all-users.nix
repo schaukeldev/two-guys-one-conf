@@ -52,7 +52,7 @@
   oDefaults = config.system.activationScripts.userDefaults.text;
   oPrefix = ''launchctl asuser "$(id -u -- ${primaryUser})" sudo --user=${primaryUser} -- '';
   userDefaults = pkgs.writeText "user-defaults.sh" (builtins.replaceStrings
-    [oPrefix "~${primaryUser}/" "/Users/${primaryUser}/" "killall -qu ${primaryUser} Dock"]
+    [oPrefix "~${primaryUser}/" "${config.my.home}/" "killall -qu ${primaryUser} Dock"]
     ["" "@HOME@/" "@HOME@/" "killall Dock"]
     oDefaults);
 

@@ -89,7 +89,7 @@ in {
     chmod 770 ${sharedDockerDir}
 
     # other accounts are in staff too, so keep o's home private
-    chmod 700 /Users/${config.my.username}
+    chmod 700 ${config.my.home}
 
     # xcode ui tests and debugging without an admin prompt, for ci
     DevToolsSecurity -enable > /dev/null

@@ -7,11 +7,6 @@
   isDarwin,
   ...
 }: let
-  userHome =
-    if isDarwin
-    then "/Users/${config.my.username}"
-    else "/home/${config.my.username}";
-
   repoDir =
     if isDarwin
     then "/etc/nix-darwin"
@@ -53,6 +48,13 @@ in {
     type = lib.types.str;
     description = "Primary user name used across hosts/platforms.";
   };
+  options.my.home = lib.mkOption {
+    type = lib.types.str;
+    readOnly = true;
+    default = config.users.users.${config.my.username}.home;
+    defaultText = lib.literalExpression "config.users.users.\${config.my.username}.home";
+    description = "Home directory of the primary user.";
+  };
   options.my.git = {
     userName = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
@@ -93,7 +95,7 @@ in {
             }
             // lib.optionalAttrs (config.my.git.userName != null) {
               gpg.format = "ssh";
-              user.signingkey = "${userHome}/.ssh/id_ed25519.pub";
+              user.signingkey = "${config.my.home}/.ssh/id_ed25519.pub";
               commit.gpgsign = true;
               tag.gpgsign = true;
               user.name = config.my.git.userName;

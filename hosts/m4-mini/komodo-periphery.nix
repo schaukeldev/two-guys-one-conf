@@ -16,7 +16,7 @@
   pkgs,
   ...
 }: let
-  userHome = "/Users/${config.my.username}";
+  userHome = config.my.home;
   logDir = "${userHome}/Library/Logs";
   keyDir = "${userHome}/komodo/keys";
   rootDir = "/Users/Shared/komodo";

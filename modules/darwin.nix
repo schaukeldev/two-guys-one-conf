@@ -6,7 +6,6 @@
   pkgs,
   ...
 }: let
-  userHome = "/Users/${config.my.username}";
   hasFinicky = lib.any (cask: cask.name == "finicky") config.homebrew.casks;
 
   # macos renames the mac on its own when another device answers for its bonjour name (a
@@ -27,7 +26,7 @@
     '')
     hostNames));
 in {
-  users.users.${config.my.username}.home = userHome;
+  users.users.${config.my.username}.home = "/Users/${config.my.username}";
   security.pam.services.sudo_local.touchIdAuth = true;
   security.pam.services.sudo_local.reattach = true; # needed inside tmux (z4h starts one)
   # allow touch id for sudo while DisplayLink (screen capture) is active
@@ -236,7 +235,7 @@ in {
         persistent-others = [
           {
             folder = {
-              path = "${userHome}/Downloads/";
+              path = "${config.my.home}/Downloads/";
               arrangement = "date-added";
               displayas = "stack";
               showas = "fan";
@@ -244,7 +243,7 @@ in {
           }
           {
             folder = {
-              path = "${userHome}/Desktop/";
+              path = "${config.my.home}/Desktop/";
               arrangement = "date-added";
               displayas = "stack";
               showas = "fan";
