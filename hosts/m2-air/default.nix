@@ -1,5 +1,6 @@
 {config, ...}: {
   nixpkgs.hostPlatform = "aarch64-darwin";
+  my.username = "o";
 
   system.defaults.dock.persistent-apps = [
     "/System/Applications/Messages.app"

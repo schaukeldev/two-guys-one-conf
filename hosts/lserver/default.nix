@@ -9,6 +9,7 @@
     ./system-configuration.nix
   ];
 
+  my.username = "o";
   networking.hostName = "lserver";
   networking.networkmanager.settings.connection."ipv6.addr-gen-mode" = 0;
 

@@ -1,6 +1,5 @@
 {config, ...}: {
   nixpkgs.hostPlatform = "aarch64-darwin";
-
   my.username = "o";
 
   networking = {

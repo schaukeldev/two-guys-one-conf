@@ -69,6 +69,7 @@ in {
   ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
+  my.username = "o";
 
   environment.variables = {
     TUCKR_CUSTOM_TARGETS = "oskar";
