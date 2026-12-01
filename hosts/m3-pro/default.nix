@@ -1,4 +1,6 @@
 {config, ...}: {
+  imports = [../../modules/work-mac.nix];
+
   nixpkgs.hostPlatform = "aarch64-darwin";
   my.username = "o";
 
@@ -6,16 +8,6 @@
     hostName = "LMDT001849997";
     computerName = "LMDT001849997";
     localHostName = "LMDT001849997";
-  };
-
-  homebrew.masApps = {
-    MicrosoftExcel = 462058435;
-    MicrosoftOneNote = 784801555;
-    MicrosoftOutlook = 985367838;
-    MicrosoftPowerPoint = 462062816;
-    MicrosoftWord = 462054704;
-    OneDrive = 823766827;
-    UniversalPrint = 6450432292;
   };
 
   system.defaults.CustomUserPreferences."NSGlobalDomain" = {
