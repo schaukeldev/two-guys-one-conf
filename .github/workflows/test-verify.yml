@@ -5,6 +5,13 @@ on:
   push:
     branches:
       - main
+  # update-flake.yml runs this on its branch, its pr doesn't trigger workflows
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to check out, the triggering one if empty
+        type: string
+        default: ""
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -17,6 +24,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
@@ -60,6 +69,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
