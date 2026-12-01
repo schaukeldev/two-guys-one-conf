@@ -39,6 +39,7 @@
           "esptool" # ESP8266 and ESP32 serial bootloader utility
           "mole" # Mac cleaner
           "opensc" # Tools and libraries for smart cards
+          "ruby"
         ];
         casks = [
           "android-platform-tools"
