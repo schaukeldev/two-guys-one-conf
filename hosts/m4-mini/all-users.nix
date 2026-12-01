@@ -124,8 +124,12 @@ in {
       "/System/Applications/Apps.app"
       "/System/Applications/System Settings.app"
       "/Applications/Helium.app"
+      "/Applications/Bruno.app"
+      "/Applications/DBeaver.app"
+      "/Applications/Docker.app"
       "/Applications/iTerm.app"
       "/Applications/Xcode.app"
+      "/Applications/Zed.app"
     ];
     # modules/darwin.nix auto-hides the dock everywhere, a pain over remote desktop
     autohide = lib.mkForce false;

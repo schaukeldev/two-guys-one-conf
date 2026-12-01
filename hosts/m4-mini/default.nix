@@ -13,7 +13,6 @@
 {
   config,
   host,
-  lib,
   pkgs,
   ...
 }: let
