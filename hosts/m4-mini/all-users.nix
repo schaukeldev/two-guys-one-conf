@@ -23,23 +23,6 @@
   # o's is set by modules/darwin.nix (Stone)
   defaultBackground = "Space Gray";
 
-  # sets the picture on every screen through NSWorkspace, in-process. the System Events way
-  # (like o's set-wallpaper agent) needs an automation permission per account, which can be
-  # missed or denied and then fails silently
-  setBackground = pkgs.writeText "set-background.js" ''
-    ObjC.import("AppKit");
-    function run(argv) {
-      const url = $.NSURL.fileURLWithPath(argv[0]);
-      const workspace = $.NSWorkspace.sharedWorkspace;
-      const screens = $.NSScreen.screens;
-      for (let i = 0; i < screens.count; i++) {
-        workspace.setDesktopImageURLForScreenOptionsError(
-          url, screens.objectAtIndex(i), $.NSDictionary.dictionary, null);
-      }
-      return "background set on " + screens.count + " screen(s): " + argv[0];
-    }
-  '';
-
   backgroundCases = lib.concatStrings (lib.mapAttrsToList (user: colour: ''
       ${lib.escapeShellArg user}) colour=${lib.escapeShellArg colour} ;;
     '')
@@ -111,7 +94,7 @@
     case "$(id -un)" in
       ${backgroundCases}
     esac
-    /usr/bin/osascript -l JavaScript ${setBackground} \
+    /usr/bin/osascript -l JavaScript ${../../modules/set-background.js} \
       "/System/Library/Desktop Pictures/Solid Colors/$colour.png" || true
   '';
 in {

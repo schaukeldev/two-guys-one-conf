@@ -38,8 +38,10 @@ in {
     serviceConfig = {
       ProgramArguments = [
         "/usr/bin/osascript"
-        "-e"
-        ''tell application "System Events" to tell every desktop to set picture to "/System/Library/Desktop Pictures/Solid Colors/Stone.png" as POSIX file''
+        "-l"
+        "JavaScript"
+        "${./set-background.js}"
+        "/System/Library/Desktop Pictures/Solid Colors/Stone.png"
       ];
       RunAtLoad = true;
       StandardOutPath = "/tmp/set-wallpaper.out";
