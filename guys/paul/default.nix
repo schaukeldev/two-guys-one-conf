@@ -24,11 +24,6 @@
       Xcode = 497799835;
       WireGuard = 1451685025;
     };
-    taps = [
-      "mhaeuser/mhaeuser" # battery toolkit
-      "nikitabobko/tap" # aerospace app
-      "tinygo-org/tools"
-    ];
     brews = [
       "cmake"
       "dfu-util"

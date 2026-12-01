@@ -33,9 +33,6 @@
       Xcode = 497799835;
       WireGuard = 1451685025;
     };
-    taps = [
-      "tinygo-org/tools"
-    ];
     brews = [
       "anomalyco/tap/opencode-v2"
       "cmake"
