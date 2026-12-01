@@ -2,14 +2,15 @@
   pkgs,
   lib,
   config,
+  host,
   inputs,
   isDarwin,
   ...
 }: let
-  userHome =
+  repoDir =
     if isDarwin
-    then "/Users/${config.my.username}"
-    else "/home/${config.my.username}";
+    then "/etc/nix-darwin"
+    else "/etc/nixos";
 
   ytDlpUrl =
     if isDarwin
@@ -47,6 +48,13 @@ in {
     type = lib.types.str;
     description = "Primary user name used across hosts/platforms.";
   };
+  options.my.home = lib.mkOption {
+    type = lib.types.str;
+    readOnly = true;
+    default = config.users.users.${config.my.username}.home;
+    defaultText = lib.literalExpression "config.users.users.\${config.my.username}.home";
+    description = "Home directory of the primary user.";
+  };
   options.my.git = {
     userName = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
@@ -67,8 +75,6 @@ in {
   };
 
   config = {
-    my.username = lib.mkDefault "o";
-
     nix = {
       settings.experimental-features = ["nix-command" "flakes"];
       nixPath = ["nixpkgs=${inputs.nixpkgs}"];
@@ -89,7 +95,7 @@ in {
             }
             // lib.optionalAttrs (config.my.git.userName != null) {
               gpg.format = "ssh";
-              user.signingkey = "${userHome}/.ssh/id_ed25519.pub";
+              user.signingkey = "${config.my.home}/.ssh/id_ed25519.pub";
               commit.gpgsign = true;
               tag.gpgsign = true;
               user.name = config.my.git.userName;
@@ -106,10 +112,9 @@ in {
     };
 
     environment.variables = {
-      TUCKR_HOME =
-        if isDarwin
-        then "/etc/nix-darwin/dotfiles"
-        else "/etc/nixos/dotfiles";
+      TUCKR_HOME = "${repoDir}/dotfiles";
+      # used by the r alias, the host name doesn't match the flake attribute on every host
+      SYSTEM_FLAKE = "${repoDir}#${host}";
     };
 
     fonts.packages = with pkgs; [
@@ -140,7 +145,6 @@ in {
       pnpm
       ripgrep
       sops
-      stow
       tree
       tuckr
       unzip
@@ -149,7 +153,7 @@ in {
       zip
 
       ytDlpAuto
-      ni # nodePackages."@antfu/ni"
+      ni # @antfu/ni
     ];
   };
 }

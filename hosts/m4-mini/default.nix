@@ -17,7 +17,7 @@
   pkgs,
   ...
 }: let
-  userHome = "/Users/${config.my.username}";
+  userHome = config.my.home;
   logDir = "${userHome}/Library/Logs";
 
   # novnc reads its default settings from defaults.json in the web root
@@ -69,6 +69,7 @@ in {
   ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
+  my.username = "o";
 
   environment.variables = {
     TUCKR_CUSTOM_TARGETS = "oskar";
@@ -78,35 +79,31 @@ in {
     pkgs.gitlab-runner
   ];
 
-  my = {
-    # no git identity: commits made on this box are unsigned
-    ssh.authorizedKeys = import ../../guys/oskar/ssh-keys.nix;
+  # no git identity: commits made on this box are unsigned
+  my.ssh.authorizedKeys = import ../../guys/oskar/ssh-keys.nix;
 
-    homebrew = {
-      brews = [
-        "cocoapods"
-        "fastlane"
-        "mole" # Mac cleaner
-        "xcodes" # Xcode versions + simulator runtimes
-      ];
-      casks = [
-        "bruno"
-        "dbeaver-community"
-        "docker-desktop"
-        "helium-browser"
-        "iina" # video player
-        "iterm2"
-        "linearmouse"
-        "macpacker"
-        "raycast"
-        "stats"
-        "zed"
-      ];
-    };
+  # no app store sign-in on this box, so no masApps. xcode comes from xcodes instead
+  homebrew = {
+    brews = [
+      "cocoapods"
+      "fastlane"
+      "mole" # Mac cleaner
+      "xcodes" # Xcode versions + simulator runtimes
+    ];
+    casks = [
+      "bruno"
+      "dbeaver-community"
+      "docker-desktop"
+      "helium-browser"
+      "iina" # video player
+      "iterm2"
+      "linearmouse"
+      "macpacker"
+      "raycast"
+      "stats"
+      "zed"
+    ];
   };
-
-  # no app store sign-in on this box, xcode comes from xcodes instead
-  homebrew.masApps = lib.mkForce {};
 
   system.defaults.CustomUserPreferences."NSGlobalDomain" = {
     NSColorSimulateHardwareAccent = null;

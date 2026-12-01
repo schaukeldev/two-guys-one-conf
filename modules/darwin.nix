@@ -6,8 +6,7 @@
   pkgs,
   ...
 }: let
-  userHome = "/Users/${config.my.username}";
-  hasFinicky = lib.elem "finicky" config.my.homebrew.casks;
+  hasFinicky = lib.any (cask: cask.name == "finicky") config.homebrew.casks;
 
   # macos renames the mac on its own when another device answers for its bonjour name (a
   # stale record on a sleep proxy, or the mac seeing itself over ethernet and wi-fi), e.g.
@@ -27,20 +26,32 @@
     '')
     hostNames));
 in {
-  users.users.${config.my.username}.home = userHome;
+  users.users.${config.my.username}.home = "/Users/${config.my.username}";
   security.pam.services.sudo_local.touchIdAuth = true;
   security.pam.services.sudo_local.reattach = true; # needed inside tmux (z4h starts one)
-  # allow touch id for sudo while DisplayLink (screen capture) is active
-  system.activationScripts.postActivation.text = ''
-    defaults write /Library/Preferences/com.apple.security.authorization ignoreArd -bool true
-  '';
+  system.activationScripts.postActivation.text = lib.mkMerge [
+    # allow touch id for sudo while DisplayLink (screen capture) is active
+    ''
+      defaults write /Library/Preferences/com.apple.security.authorization ignoreArd -bool true
+    ''
+
+    # macs without a gc schedule collect garbage on every switch instead. a launchd schedule
+    # skips runs while the mac is shut down, rebuilds happen often enough
+    (lib.mkIf (!config.nix.gc.automatic) (lib.mkAfter ''
+      echo "collecting nix garbage older than 14 days..." >&2
+      ${config.nix.package}/bin/nix-collect-garbage --delete-older-than 14d \
+        || echo "nix garbage collection failed" >&2
+    ''))
+  ];
 
   launchd.user.agents.set-wallpaper = {
     serviceConfig = {
       ProgramArguments = [
         "/usr/bin/osascript"
-        "-e"
-        ''tell application "System Events" to tell every desktop to set picture to "/System/Library/Desktop Pictures/Solid Colors/Stone.png" as POSIX file''
+        "-l"
+        "JavaScript"
+        "${./set-background.js}"
+        "/System/Library/Desktop Pictures/Solid Colors/Stone.png"
       ];
       RunAtLoad = true;
       StandardOutPath = "/tmp/set-wallpaper.out";
@@ -52,7 +63,7 @@ in {
   launchd.user.agents.set-browser = lib.mkIf hasFinicky {
     serviceConfig = {
       ProgramArguments = [
-        "defaultbrowser"
+        "${pkgs.defaultbrowser}/bin/defaultbrowser"
         "finicky"
       ];
       RunAtLoad = true;
@@ -155,10 +166,6 @@ in {
           "com.apple.mouse.linear" = 1;
           "com.apple.mouse.scaling" = 0.875;
         };
-        "com.apple.Spotlight" = {
-          # hide spotlight menu bar item, doesn't work
-          "NSStatusItem VisibleCC Item-0" = null;
-        };
         "com.apple.screensaver" = {
           # Require password immediately after sleep or screen saver begins
           askForPassword = 1;
@@ -240,7 +247,7 @@ in {
         persistent-others = [
           {
             folder = {
-              path = "${userHome}/Downloads/";
+              path = "${config.my.home}/Downloads/";
               arrangement = "date-added";
               displayas = "stack";
               showas = "fan";
@@ -248,7 +255,7 @@ in {
           }
           {
             folder = {
-              path = "${userHome}/Desktop/";
+              path = "${config.my.home}/Desktop/";
               arrangement = "date-added";
               displayas = "stack";
               showas = "fan";

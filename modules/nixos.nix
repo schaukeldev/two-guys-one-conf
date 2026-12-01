@@ -33,13 +33,20 @@
     };
   };
   programs.nix-ld.enable = true; # needed for vscode server
-  security.sudo.wheelNeedsPassword = true; # passwordless sudo
-  networking.firewall.enable = false;
-  networking.firewall.allowPing = true;
+  security.sudo.wheelNeedsPassword = true;
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   networking.networkmanager.enable = true;
   nixpkgs.config.allowUnfree = true;
+
+  # the timer is persistent, so a run missed while the machine was off happens after boot
+  nix.gc = {
+    automatic = true;
+    dates = "Sun 04:00";
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
+
   services.fail2ban.enable = true;
 
   time.timeZone = "Europe/Berlin";

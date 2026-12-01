@@ -1,21 +1,18 @@
-{
-  lib,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
     ./raid.nix
     ./system-configuration.nix
   ];
 
+  my.username = "o";
   networking.hostName = "lserver";
+  # caddy, docker and samba all rely on open ports
+  networking.firewall.enable = false;
   networking.networkmanager.settings.connection."ipv6.addr-gen-mode" = 0;
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
   environment.systemPackages = with pkgs; [
     caddy
-    docker
     lm_sensors
     mdadm
   ];

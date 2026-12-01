@@ -1,5 +1,3 @@
-{ config, pkgs, ... }:
-
 {
   services.restic.backups.server-to-qnap = {
     initialize = true;
@@ -23,7 +21,6 @@
       "/var/lib/containers/storage/overlay"
     ];
 
-
     timerConfig = {
       OnCalendar = "03:00";
       Persistent = true;
@@ -35,5 +32,4 @@
       "--keep-monthly 6"
     ];
   };
-
 }

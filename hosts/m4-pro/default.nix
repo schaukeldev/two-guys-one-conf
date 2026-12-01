@@ -1,22 +1,13 @@
 {...}: {
-  nixpkgs.hostPlatform = "aarch64-darwin";
+  imports = [../../modules/work-mac.nix];
 
+  nixpkgs.hostPlatform = "aarch64-darwin";
   my.username = "A200266873";
 
   networking = {
     hostName = "LMDT0024f8a63";
     computerName = "LMDT0024f8a63";
     localHostName = "LMDT0024f8a63";
-  };
-
-  my.homebrew.masApps = {
-    MicrosoftExcel = 462058435;
-    MicrosoftOneNote = 784801555;
-    MicrosoftOutlook = 985367838;
-    MicrosoftPowerPoint = 462062816;
-    MicrosoftWord = 462054704;
-    OneDrive = 823766827;
-    UniversalPrint = 6450432292;
   };
 
   system.defaults.CustomUserPreferences."NSGlobalDomain" = {

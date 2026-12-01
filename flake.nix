@@ -19,19 +19,16 @@
   }: let
     # guy is optional, hosts without one configure everything themselves
     mkDarwin = {
-      system,
       host,
       guy ? null,
     }:
       nix-darwin.lib.darwinSystem {
-        inherit system;
         specialArgs = {
           inherit self host guy inputs;
           isDarwin = true;
         };
         modules =
-          [./modules/tuckr.nix]
-          ++ nixpkgs.lib.optional (guy != null) ./guys/${guy}/default.nix
+          nixpkgs.lib.optional (guy != null) ./guys/${guy}/default.nix
           ++ [
             ./modules/common.nix
             ./modules/darwin.nix
@@ -43,18 +40,15 @@
       };
 
     mkNixos = {
-      system,
       host,
       guy,
     }:
       nixpkgs.lib.nixosSystem {
-        inherit system;
         specialArgs = {
           inherit self host guy inputs;
           isDarwin = false;
         };
         modules = [
-          ./modules/tuckr.nix
           ./guys/${guy}/default.nix
           ./modules/common.nix
           ./modules/nixos.nix
@@ -63,51 +57,24 @@
         ];
       };
   in {
-    darwinConfigurations = {
-      # sudo darwin-rebuild switch --flake ".#m2-air"
-      m2-air = mkDarwin {
-        system = "aarch64-darwin";
-        host = "m2-air";
-        guy = "oskar";
-      };
-      # sudo darwin-rebuild switch --flake ".#m2-air-p"
-      m2-air-p = mkDarwin {
-        system = "aarch64-darwin";
-        host = "m2-air-p";
-        guy = "paul";
-      };
-      # sudo darwin-rebuild switch --flake ".#m3-pro"
-      m3-pro = mkDarwin {
-        system = "aarch64-darwin";
-        host = "m3-pro";
-        guy = "oskar";
-      };
-      # sudo darwin-rebuild switch --flake ".#m4-mini"
-      m4-mini = mkDarwin {
-        system = "aarch64-darwin";
-        host = "m4-mini";
-      };
-      # sudo darwin-rebuild switch --flake ".#m4-pro"
-      m4-pro = mkDarwin {
-        system = "aarch64-darwin";
-        host = "m4-pro";
-        guy = "paul";
-      };
+    # nix fmt
+    formatter = nixpkgs.lib.genAttrs ["aarch64-darwin" "x86_64-linux"] (
+      system: nixpkgs.legacyPackages.${system}.alejandra
+    );
+
+    # host -> guy, rebuild with: sudo darwin-rebuild switch --flake ".#<host>"
+    darwinConfigurations = builtins.mapAttrs (host: guy: mkDarwin {inherit host guy;}) {
+      m2-air = "oskar";
+      m2-air-p = "paul";
+      m3-pro = "oskar";
+      m4-mini = null;
+      m4-pro = "paul";
     };
 
-    nixosConfigurations = {
-      # sudo nixos-rebuild switch --flake ".#lserver"
-      lserver = mkNixos {
-        system = "x86_64-linux";
-        host = "lserver";
-        guy = "oskar";
-      };
-      # sudo nixos-rebuild switch --flake ".#mini7"
-      mini7 = mkNixos {
-        system = "x86_64-linux";
-        host = "mini7";
-        guy = "paul";
-      };
+    # host -> guy, rebuild with: sudo nixos-rebuild switch --flake ".#<host>"
+    nixosConfigurations = builtins.mapAttrs (host: guy: mkNixos {inherit host guy;}) {
+      lserver = "oskar";
+      mini7 = "paul";
     };
   };
 }

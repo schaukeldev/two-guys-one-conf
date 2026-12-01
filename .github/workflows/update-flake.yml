@@ -15,6 +15,8 @@ jobs:
   update-flake:
     name: Update flake.lock
     runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.push.outputs.sha }}
     env:
       BRANCH: update-flake-lock
       GH_TOKEN: ${{ github.token }}
@@ -24,9 +26,6 @@ jobs:
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
-        with:
-          extra_nix_config: |
-            experimental-features = nix-command flakes
 
       - name: Update flake inputs
         run: |
@@ -37,6 +36,7 @@ jobs:
           nix flake update --commit-lock-file
 
       - name: Push and open PR
+        id: push
         run: |
           if git diff --quiet "origin/$GITHUB_REF_NAME" HEAD -- flake.lock; then
             echo "flake.lock is already up to date"
@@ -44,6 +44,7 @@ jobs:
           fi
 
           git push --force origin "$BRANCH"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
           FENCE='```'
           BODY="$(git log -1 --format=%b)"
@@ -58,3 +59,14 @@ jobs:
               --title "flake: update inputs" \
               --body "$BODY"
           fi
+
+  # prs opened with GITHUB_TOKEN don't trigger other workflows, so test-verify runs from here
+  test-verify:
+    name: Test & Verify
+    needs: update-flake
+    if: needs.update-flake.outputs.sha != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test-verify.yml
+    with:
+      ref: ${{ needs.update-flake.outputs.sha }}

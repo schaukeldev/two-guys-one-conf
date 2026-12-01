@@ -1,11 +1,15 @@
-alias r='sudo nixos-rebuild switch'
+# SYSTEM_FLAKE is set by modules/common.nix, the fallback picks the host by its name
+alias r='sudo nixos-rebuild switch --flake "${SYSTEM_FLAKE:-/etc/nixos}"'
 alias u='cd /etc/nixos && git pull && r; cd -'
 
-alias publicip='curl -4 -s ifconfig.co'
-alias localip="ip -4 addr show scope global | grep inet | awk '{print $2}' | cut -d'/' -f1"
+alias ll='ls -lhF --color=auto' # list files but better
 
 # --------------------------------------------------------------------------------------
 # functions
+
+localip() {
+	ip -4 addr show scope global | awk '/inet/ {print $2}' | cut -d/ -f1
+}
 
 brightness() {
 	maxBrightness=$(cat /sys/class/backlight/intel_backlight/max_brightness)
