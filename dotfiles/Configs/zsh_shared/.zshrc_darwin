@@ -1,10 +1,5 @@
-if [[ "$(scutil --get LocalHostName)" == "LMDT001849997" ]]; then
-	alias r='sudo darwin-rebuild switch --flake ".#m3-pro"'
-elif [[ "$(scutil --get LocalHostName)" == "LMDT0024f8a63" ]]; then
-	alias r='sudo darwin-rebuild switch --flake ".#m4-pro"'
-else
-	alias r='sudo darwin-rebuild switch'
-fi
+# SYSTEM_FLAKE is set by modules/common.nix, the fallback picks the host by its name
+alias r='sudo darwin-rebuild switch --flake "${SYSTEM_FLAKE:-/etc/nix-darwin}"'
 
 alias ll='ls -lhFG' # list files but better
 

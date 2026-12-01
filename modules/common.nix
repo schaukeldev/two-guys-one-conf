@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  host,
   inputs,
   isDarwin,
   ...
@@ -10,6 +11,11 @@
     if isDarwin
     then "/Users/${config.my.username}"
     else "/home/${config.my.username}";
+
+  repoDir =
+    if isDarwin
+    then "/etc/nix-darwin"
+    else "/etc/nixos";
 
   ytDlpUrl =
     if isDarwin
@@ -106,10 +112,9 @@ in {
     };
 
     environment.variables = {
-      TUCKR_HOME =
-        if isDarwin
-        then "/etc/nix-darwin/dotfiles"
-        else "/etc/nixos/dotfiles";
+      TUCKR_HOME = "${repoDir}/dotfiles";
+      # used by the r alias, the host name doesn't match the flake attribute on every host
+      SYSTEM_FLAKE = "${repoDir}#${host}";
     };
 
     fonts.packages = with pkgs; [
