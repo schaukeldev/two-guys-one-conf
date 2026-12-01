@@ -19,12 +19,10 @@
   }: let
     # guy is optional, hosts without one configure everything themselves
     mkDarwin = {
-      system,
       host,
       guy ? null,
     }:
       nix-darwin.lib.darwinSystem {
-        inherit system;
         specialArgs = {
           inherit self host guy inputs;
           isDarwin = true;
@@ -43,12 +41,10 @@
       };
 
     mkNixos = {
-      system,
       host,
       guy,
     }:
       nixpkgs.lib.nixosSystem {
-        inherit system;
         specialArgs = {
           inherit self host guy inputs;
           isDarwin = false;
@@ -66,30 +62,25 @@
     darwinConfigurations = {
       # sudo darwin-rebuild switch --flake ".#m2-air"
       m2-air = mkDarwin {
-        system = "aarch64-darwin";
         host = "m2-air";
         guy = "oskar";
       };
       # sudo darwin-rebuild switch --flake ".#m2-air-p"
       m2-air-p = mkDarwin {
-        system = "aarch64-darwin";
         host = "m2-air-p";
         guy = "paul";
       };
       # sudo darwin-rebuild switch --flake ".#m3-pro"
       m3-pro = mkDarwin {
-        system = "aarch64-darwin";
         host = "m3-pro";
         guy = "oskar";
       };
       # sudo darwin-rebuild switch --flake ".#m4-mini"
       m4-mini = mkDarwin {
-        system = "aarch64-darwin";
         host = "m4-mini";
       };
       # sudo darwin-rebuild switch --flake ".#m4-pro"
       m4-pro = mkDarwin {
-        system = "aarch64-darwin";
         host = "m4-pro";
         guy = "paul";
       };
@@ -98,13 +89,11 @@
     nixosConfigurations = {
       # sudo nixos-rebuild switch --flake ".#lserver"
       lserver = mkNixos {
-        system = "x86_64-linux";
         host = "lserver";
         guy = "oskar";
       };
       # sudo nixos-rebuild switch --flake ".#mini7"
       mini7 = mkNixos {
-        system = "x86_64-linux";
         host = "mini7";
         guy = "paul";
       };
