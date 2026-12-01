@@ -8,6 +8,24 @@
 }: let
   userHome = "/Users/${config.my.username}";
   hasFinicky = lib.elem "finicky" config.my.homebrew.casks;
+
+  # macos renames the mac on its own when another device answers for its bonjour name (a
+  # stale record on a sleep proxy, or the mac seeing itself over ethernet and wi-fi), e.g.
+  # m4-mini -> m4-mini-2. nix-darwin only sets the names on switch, so put them back here
+  hostNames = lib.filterAttrs (_: name: name != null) {
+    ComputerName = config.networking.computerName;
+    LocalHostName = config.networking.localHostName;
+    HostName = config.networking.hostName;
+  };
+  healHostNames = pkgs.writeShellScript "heal-hostnames" (lib.concatLines (lib.mapAttrsToList
+    (key: name: ''
+      current=$(/usr/sbin/scutil --get ${key} 2>/dev/null || true)
+      if [ "$current" != ${lib.escapeShellArg name} ]; then
+        echo "$(date '+%F %T') ${key}: '$current' -> '${name}'"
+        /usr/sbin/scutil --set ${key} ${lib.escapeShellArg name}
+      fi
+    '')
+    hostNames));
 in {
   users.users.${config.my.username}.home = userHome;
   security.pam.services.sudo_local.touchIdAuth = true;
@@ -47,6 +65,19 @@ in {
     hostName = host;
     computerName = host;
     localHostName = host;
+  };
+
+  # runs whenever the network settings change (that's where the names live), the hourly
+  # interval is a fallback. a reset only logs when a name had actually drifted
+  launchd.daemons.heal-hostnames = {
+    command = "${healHostNames}";
+    serviceConfig = {
+      RunAtLoad = true;
+      WatchPaths = ["/Library/Preferences/SystemConfiguration/preferences.plist"];
+      StartInterval = 3600;
+      StandardOutPath = "/var/log/heal-hostnames.log";
+      StandardErrorPath = "/var/log/heal-hostnames.log";
+    };
   };
 
   power.sleep = {
