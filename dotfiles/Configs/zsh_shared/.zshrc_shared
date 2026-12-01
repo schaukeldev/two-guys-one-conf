@@ -104,14 +104,13 @@ autoload -Uz zmv
 # --------------------------------------------------------------------------------------
 # aliases
 
-alias ll='ls -lhFG' # list files but better
-alias la='ll -A'    # list *all* files but better
-
 if [[ "$(uname -s)" == "Darwin" ]]; then
 	source "$HOME/.zshrc_darwin"
 else
 	source "$HOME/.zshrc_nixos"
 fi
+
+alias la='ll -A' # list *all* files but better
 
 # --------------------------------------------------------------------------------------
 # functions

@@ -6,6 +6,8 @@ else
 	alias r='sudo darwin-rebuild switch'
 fi
 
+alias ll='ls -lhFG' # list files but better
+
 alias u='cd /etc/nix-darwin && git pull && r; cd -'
 
 alias publicip='curl -4 -s ifconfig.co'

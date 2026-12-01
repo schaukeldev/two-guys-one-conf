@@ -1,6 +1,8 @@
 alias r='sudo nixos-rebuild switch'
 alias u='cd /etc/nixos && git pull && r; cd -'
 
+alias ll='ls -lhF --color=auto' # list files but better
+
 alias publicip='curl -4 -s ifconfig.co'
 
 # --------------------------------------------------------------------------------------
