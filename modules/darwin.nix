@@ -155,10 +155,6 @@ in {
           "com.apple.mouse.linear" = 1;
           "com.apple.mouse.scaling" = 0.875;
         };
-        "com.apple.Spotlight" = {
-          # hide spotlight menu bar item, doesn't work
-          "NSStatusItem VisibleCC Item-0" = null;
-        };
         "com.apple.screensaver" = {
           # Require password immediately after sleep or screen saver begins
           askForPassword = 1;

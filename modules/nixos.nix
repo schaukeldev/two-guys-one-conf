@@ -35,7 +35,6 @@
   programs.nix-ld.enable = true; # needed for vscode server
   security.sudo.wheelNeedsPassword = true; # passwordless sudo
   networking.firewall.enable = false;
-  networking.firewall.allowPing = true;
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   networking.networkmanager.enable = true;

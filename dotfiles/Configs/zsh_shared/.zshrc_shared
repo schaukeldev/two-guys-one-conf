@@ -63,9 +63,6 @@ z4h init || return
 # Extend PATH.
 path=(~/bin $path)
 
-# Export environment variables.
-export GPG_TTY=$TTY
-
 # Source additional local files if they exist.
 z4h source ~/.env.zsh
 

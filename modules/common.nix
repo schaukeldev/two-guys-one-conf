@@ -154,7 +154,7 @@ in {
       zip
 
       ytDlpAuto
-      ni # nodePackages."@antfu/ni"
+      ni # @antfu/ni
     ];
   };
 }
