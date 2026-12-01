@@ -38,6 +38,15 @@
   boot.loader.efi.canTouchEfiVariables = true;
   networking.networkmanager.enable = true;
   nixpkgs.config.allowUnfree = true;
+
+  # the timer is persistent, so a run missed while the machine was off happens after boot
+  nix.gc = {
+    automatic = true;
+    dates = "Sun 04:00";
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
+
   services.fail2ban.enable = true;
 
   time.timeZone = "Europe/Berlin";

@@ -29,10 +29,20 @@ in {
   users.users.${config.my.username}.home = "/Users/${config.my.username}";
   security.pam.services.sudo_local.touchIdAuth = true;
   security.pam.services.sudo_local.reattach = true; # needed inside tmux (z4h starts one)
-  # allow touch id for sudo while DisplayLink (screen capture) is active
-  system.activationScripts.postActivation.text = ''
-    defaults write /Library/Preferences/com.apple.security.authorization ignoreArd -bool true
-  '';
+  system.activationScripts.postActivation.text = lib.mkMerge [
+    # allow touch id for sudo while DisplayLink (screen capture) is active
+    ''
+      defaults write /Library/Preferences/com.apple.security.authorization ignoreArd -bool true
+    ''
+
+    # macs without a gc schedule collect garbage on every switch instead. a launchd schedule
+    # skips runs while the mac is shut down, rebuilds happen often enough
+    (lib.mkIf (!config.nix.gc.automatic) (lib.mkAfter ''
+      echo "collecting nix garbage older than 14 days..." >&2
+      ${config.nix.package}/bin/nix-collect-garbage --delete-older-than 14d \
+        || echo "nix garbage collection failed" >&2
+    ''))
+  ];
 
   launchd.user.agents.set-wallpaper = {
     serviceConfig = {
