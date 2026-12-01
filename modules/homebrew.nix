@@ -1,10 +1,77 @@
-{config, ...}: {
+{
+  config,
+  inputs,
+  lib,
+  self,
+  ...
+}: let
+  # - pinned taps ----------------------------------------------------------------------
+  # every non-flake github input whose repo is "homebrew-*" is a tap, so adding a tap only
+  # takes an input in flake.nix. the lock file knows owner and repo, the inputs don't
+  lock = lib.importJSON (self + "/flake.lock");
+
+  tapInputs = lib.pipe lock.nodes.${lock.root}.inputs [
+    (lib.mapAttrsToList (input: node: lock.nodes.${node} // {inherit input;}))
+    (lib.filter (node: !(node.flake or true) && lib.hasPrefix "homebrew-" node.original.repo or ""))
+    (map (node: let
+      inherit (node.original) owner repo;
+      name = lib.toLower "${owner}/${lib.removePrefix "homebrew-" repo}";
+    in
+      lib.nameValuePair name {
+        path = "${owner}/${repo}";
+        src = inputs.${node.input};
+      }))
+    lib.listToAttrs
+  ];
+
+  # "owner/tap/name" brews and casks tap implicitly, so collect those too
+  tapOf = name: let
+    parts = lib.splitString "/" name;
+  in
+    if lib.length parts == 3
+    then "${lib.elemAt parts 0}/${lib.elemAt parts 1}"
+    else null;
+
+  entries = config.homebrew.brews ++ config.homebrew.casks;
+  implicitTaps = lib.remove null (map (entry: tapOf entry.name) entries);
+  taps = lib.unique (map (tap: tap.name) config.homebrew.taps);
+  missingTaps = lib.filter (tap: !(tapInputs ? ${tap})) taps;
+in {
+  assertions = [
+    {
+      assertion = missingTaps == [];
+      message = ''
+        homebrew taps without a pinned flake input: ${lib.concatStringsSep ", " missingTaps}
+        add them to flake.nix as non-flake inputs, e.g. url = "github:owner/homebrew-tap"
+      '';
+    }
+  ];
+
   nix-homebrew = {
     enable = true;
     user = config.my.username;
     enableRosetta = true;
     autoMigrate = true;
+
+    # pinning homebrew-core also makes the brew wrapper set HOMEBREW_NO_INSTALL_FROM_API,
+    # so installs come from the pinned tap instead of the live api
+    mutableTaps = false;
+    taps =
+      lib.listToAttrs (map (tap: lib.nameValuePair tapInputs.${tap}.path tapInputs.${tap}.src)
+        (lib.filter (tap: tapInputs ? ${tap}) taps));
   };
+
+  # pinned taps are a symlink into the store, a previously tapped directory blocks that.
+  # move it aside once instead of making every machine clean up by hand
+  system.activationScripts.homebrew.text = lib.mkOrder 400 ''
+    for taps in /opt/homebrew/Library/Taps /usr/local/Homebrew/Library/Taps; do
+      if [[ -d "$taps" && ! -L "$taps" ]]; then
+        backup="$taps.pre-pinning.$(date +%s)"
+        echo >&2 "moving mutable homebrew taps aside: $backup"
+        mv "$taps" "$backup"
+      fi
+    done
+  '';
 
   homebrew = {
     enable = true;
@@ -14,8 +81,11 @@
     };
     onActivation = {
       cleanup = "zap";
-      upgrade = false;
+      # taps are pinned, so upgrading moves every machine to the versions in flake.lock
+      upgrade = true;
     };
     brews = ["mas"];
+    # guys and hosts add their own taps on top of these
+    taps = ["homebrew/core" "homebrew/cask"] ++ implicitTaps;
   };
 }

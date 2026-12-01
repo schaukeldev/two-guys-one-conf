@@ -37,6 +37,38 @@
         "type": "github"
       }
     },
+    "homebrew-cask": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796114757,
+        "narHash": "sha256-20ZaztTa3w6nGFx4JiAv/cgk1QOB9926JFIj3p5J+IE=",
+        "owner": "homebrew",
+        "repo": "homebrew-cask",
+        "rev": "bc0f2ec5d40969f983170a34277a56f21ab92869",
+        "type": "github"
+      },
+      "original": {
+        "owner": "homebrew",
+        "repo": "homebrew-cask",
+        "type": "github"
+      }
+    },
+    "homebrew-core": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796108452,
+        "narHash": "sha256-s+Yjo/fgOF8brDoQbYOuAfq+wGOBIyynkM68rKzES58=",
+        "owner": "homebrew",
+        "repo": "homebrew-core",
+        "rev": "da6911161e8ce81d93b8bcde7c86f7260d6b73a3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "homebrew",
+        "repo": "homebrew-core",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -95,9 +127,96 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "homebrew-cask": "homebrew-cask",
+        "homebrew-core": "homebrew-core",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "tap-anomalyco-tap": "tap-anomalyco-tap",
+        "tap-mhaeuser-mhaeuser": "tap-mhaeuser-mhaeuser",
+        "tap-nikitabobko-tap": "tap-nikitabobko-tap",
+        "tap-saffsanity-sill": "tap-saffsanity-sill",
+        "tap-tinygo-org-tools": "tap-tinygo-org-tools"
+      }
+    },
+    "tap-anomalyco-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796018032,
+        "narHash": "sha256-t9D35CiArDLWD/SkN6/DQ07+jdL/rTs+euMklqV1LGE=",
+        "owner": "anomalyco",
+        "repo": "homebrew-tap",
+        "rev": "68407c7fea12ec0d75824759519def8ee08e9c0f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
+    "tap-mhaeuser-mhaeuser": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1754982560,
+        "narHash": "sha256-tCD+gdISW8zZWydX6xLvWUr/goGX4jwtr8poGGE5KvI=",
+        "owner": "mhaeuser",
+        "repo": "homebrew-mhaeuser",
+        "rev": "fefa7acb6f19eedc2e40387e4a40a9d64cf78a13",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mhaeuser",
+        "repo": "homebrew-mhaeuser",
+        "type": "github"
+      }
+    },
+    "tap-nikitabobko-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791286232,
+        "narHash": "sha256-Zsi4MqzCSUlx7Nfx7hkqafC4iyPAHZRDzL0xobOBNo8=",
+        "owner": "nikitabobko",
+        "repo": "homebrew-tap",
+        "rev": "086fa55e376037f28bd959a274f588c65296c1f1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nikitabobko",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
+    "tap-saffsanity-sill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794817163,
+        "narHash": "sha256-RHHBDNQk05tyUyvwcHneIvLvVIsgIoHZY2Au19Wn2m4=",
+        "owner": "saffsanity",
+        "repo": "homebrew-sill",
+        "rev": "722f772ff9f36134702d46fa35b06d2b485ddc8b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "saffsanity",
+        "repo": "homebrew-sill",
+        "type": "github"
+      }
+    },
+    "tap-tinygo-org-tools": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793174777,
+        "narHash": "sha256-JXCNJfxJqiXLkLWwfJom/wg+t1g54GSgFOQJ+yFtK4w=",
+        "owner": "tinygo-org",
+        "repo": "homebrew-tools",
+        "rev": "546abe127d67f594dc3552668ea9c01ea8695465",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tinygo-org",
+        "repo": "homebrew-tools",
+        "type": "github"
       }
     }
   },

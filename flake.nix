@@ -8,6 +8,37 @@
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    # homebrew taps, pinned so every machine installs the same versions.
+    # any non-flake "github:owner/homebrew-*" input is picked up as a tap by modules/homebrew.nix
+    homebrew-core = {
+      url = "github:homebrew/homebrew-core";
+      flake = false;
+    };
+    homebrew-cask = {
+      url = "github:homebrew/homebrew-cask";
+      flake = false;
+    };
+    tap-anomalyco-tap = {
+      url = "github:anomalyco/homebrew-tap";
+      flake = false;
+    };
+    tap-mhaeuser-mhaeuser = {
+      url = "github:mhaeuser/homebrew-mhaeuser";
+      flake = false;
+    };
+    tap-nikitabobko-tap = {
+      url = "github:nikitabobko/homebrew-tap";
+      flake = false;
+    };
+    tap-saffsanity-sill = {
+      url = "github:saffsanity/homebrew-sill";
+      flake = false;
+    };
+    tap-tinygo-org-tools = {
+      url = "github:tinygo-org/homebrew-tools";
+      flake = false;
+    };
   };
 
   outputs = inputs @ {
@@ -16,6 +47,7 @@
     nix-darwin,
     nix-homebrew,
     nixpkgs,
+    ...
   }: let
     # guy is optional, hosts without one configure everything themselves
     mkDarwin = {
