@@ -1,0 +1,60 @@
+name: Update Flake
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-flake
+  cancel-in-progress: false
+
+jobs:
+  update-flake:
+    name: Update flake.lock
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: update-flake-lock
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Update flake inputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+
+          nix flake update --commit-lock-file
+
+      - name: Push and open PR
+        run: |
+          if git diff --quiet "origin/$GITHUB_REF_NAME" HEAD -- flake.lock; then
+            echo "flake.lock is already up to date"
+            exit 0
+          fi
+
+          git push --force origin "$BRANCH"
+
+          FENCE='```'
+          BODY="$(git log -1 --format=%b)"
+          printf -v BODY '%s\n%s\n%s' "$FENCE" "$BODY" "$FENCE"
+
+          if gh pr view "$BRANCH" --json state --jq .state | grep -q OPEN; then
+            gh pr edit "$BRANCH" --body "$BODY"
+          else
+            gh pr create \
+              --base "$GITHUB_REF_NAME" \
+              --head "$BRANCH" \
+              --title "flake: update inputs" \
+              --body "$BODY"
+          fi
