@@ -52,7 +52,7 @@ in {
   launchd.user.agents.set-browser = lib.mkIf hasFinicky {
     serviceConfig = {
       ProgramArguments = [
-        "defaultbrowser"
+        "${pkgs.defaultbrowser}/bin/defaultbrowser"
         "finicky"
       ];
       RunAtLoad = true;

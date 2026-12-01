@@ -55,7 +55,7 @@ hosts are the attribute names in `flake.nix` (`m2-air`, `m3-pro`, `m4-mini`, ...
    ```sh
    tuckr add --only-files -fy \*
    ./plist/apply.sh
-   defaultbrowser finicky # desktop hosts, in case the activation script didn't do it
+   defaultbrowser finicky # desktop hosts, in case the set-browser agent didn't do it
    ```
 
 after that, rebuild with
