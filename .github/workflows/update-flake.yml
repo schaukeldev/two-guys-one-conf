@@ -33,7 +33,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
 
+          # brew-src is a release tag, which flake update never moves. homebrew-core expects a
+          # recent brew, so bump both together
+          BREW_TAG="$(gh api repos/Homebrew/brew/releases/latest --jq .tag_name)"
+          sed -i -E "s|github:Homebrew/brew/[^\"]+|github:Homebrew/brew/$BREW_TAG|" flake.nix
+
           nix flake update --commit-lock-file
+          if ! git diff --quiet -- flake.nix; then
+            git commit --amend --no-edit -- flake.nix
+          fi
 
       - name: Push and open PR
         id: push

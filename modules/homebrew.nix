@@ -9,6 +9,7 @@
   # every non-flake github input whose repo is "homebrew-*" is a tap, so adding a tap only
   # takes an input in flake.nix. the lock file knows owner and repo, the inputs don't
   lock = lib.importJSON (self + "/flake.lock");
+  brewVersion = lock.nodes.${lock.nodes.${lock.root}.inputs.brew-src}.original.ref;
 
   tapInputs = lib.pipe lock.nodes.${lock.root}.inputs [
     (lib.mapAttrsToList (input: node: lock.nodes.${node} // {inherit input;}))
@@ -52,6 +53,14 @@ in {
     user = config.my.username;
     enableRosetta = true;
     autoMigrate = true;
+
+    # nix-homebrew names brew after the tag in its own lock, not the brew-src it follows
+    package =
+      inputs.brew-src
+      // {
+        name = "brew-${brewVersion}";
+        version = brewVersion;
+      };
 
     # pinning homebrew-core also makes the brew wrapper set HOMEBREW_NO_INSTALL_FROM_API,
     # so installs come from the pinned tap instead of the live api

@@ -6,8 +6,16 @@
     nix-darwin.url = "github:nix-darwin/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+    nix-homebrew.inputs.brew-src.follows = "brew-src";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    # homebrew itself, a release tag so it reports its version. homebrew-core needs a recent
+    # brew, so the update-flake workflow moves this to the latest release along with the taps
+    brew-src = {
+      url = "github:Homebrew/brew/7.0.18";
+      flake = false;
+    };
 
     # homebrew taps, pinned so every machine installs the same versions.
     # any non-flake "github:owner/homebrew-*" input is picked up as a tap by modules/homebrew.nix
