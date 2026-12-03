@@ -2,13 +2,15 @@
   "actions": [
     {
       "key": "q",
-      "type": "application",
-      "value": "/Applications/Zen.app"
+      "label": "Zen (New Window)",
+      "type": "command",
+      "value": "/usr/bin/open -na /Applications/Zen.app --args --new-window about:blank"
     },
     {
       "key": "t",
-      "type": "application",
-      "value": "/Applications/iTerm.app"
+      "label": "Ghostty (New Window)",
+      "type": "command",
+      "value": "/usr/bin/open -na /Applications/Ghostty.app"
     },
     {
       "key": "c",

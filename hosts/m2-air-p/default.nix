@@ -13,7 +13,7 @@
     "/Applications/Microsoft Teams.app"
     "/Applications/Microsoft Outlook.app"
     "/Applications/Visual Studio Code.app"
-    "/Applications/iTerm.app"
+    "/Applications/Ghostty.app"
     "/Applications/Obsidian.app"
     "/Applications/Telegram Desktop.app"
     "/Applications/Spotify.app"
