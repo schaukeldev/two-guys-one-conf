@@ -120,6 +120,38 @@ for m4-mini, see the manual steps at the top of `hosts/m4-mini/default.nix`.
 5. in a new terminal, link dotfiles and set up the ssh key like on a mac (steps 6 and 7 there,
    without the plists). `r` and `u` work the same
 
+### homebrew
+
+homebrew itself and all its taps are pinned in `flake.lock`, so every mac installs the same
+formula and cask versions. each switch upgrades installed apps to the pinned versions.
+
+- update everything: run the update flake workflow on github. it moves homebrew to its latest
+  release and bumps the taps with it, homebrew-core needs a recent brew
+- update a single app, from any directory. it bumps only that app's tap, switches without
+  upgrading anything, then upgrades just the apps you name. everything else from the bumped tap
+  is upgraded on the next plain `r`. commit and push `flake.lock` afterwards so the other macs
+  follow
+
+  ```sh
+  brew-bump zed anomalyco/tap/opencode-v2
+  ```
+
+  installed casks are looked up in homebrew-cask, other names in homebrew-core. third-party apps
+  need their full `<owner>/<tap>/<name>`
+
+- add a tap: add it as a non-flake input to `flake.nix` and run `nix flake lock`. every pinned tap
+  is tapped and trusted on every mac, `homebrew.taps` isn't needed
+
+  ```nix
+  tap-<owner>-<tap> = {
+    url = "github:<owner>/homebrew-<tap>";
+    flake = false;
+  };
+  ```
+
+- app store apps that company device management installs are listed in `modules/work-mac.nix`
+  only so cleanup doesn't remove them, brew bundle skips installing and upgrading them
+
 ### manual steps
 
 - apply exports from `./manual-config`
@@ -172,7 +204,8 @@ or set the correct type `41` instead of `43`, maybe [automate it in the config](
    - `environment.variables.TUCKR_CUSTOM_TARGETS = "<guy>";`
    - `my.git.userName` and `my.git.userEmail`, which also turn on commit signing
    - `my.ssh.authorizedKeys = import ./ssh-keys.nix;`
-   - on darwin (`lib.optionalAttrs isDarwin`): `homebrew.taps`, `brews`, `casks` and `masApps`
+   - on darwin (`lib.optionalAttrs isDarwin`): `homebrew.brews`, `casks` and `masApps` (taps come
+     from `flake.nix`, see homebrew)
 
 2. create `guys/<guy>/ssh-keys.nix`, a list of public keys
 3. personal dotfiles go in `dotfiles/Configs/<app>_#<guy>/`, tuckr links them when

@@ -76,3 +76,62 @@ dfw() (
 		sleep 60
 	done
 )
+
+# update single homebrew apps without upgrading everything else from their taps: bumps the
+# apps' pinned taps, switches with brew bundle's upgrades off, then upgrades only the apps.
+# the next plain switch upgrades the rest. usage: brew-bump zed anomalyco/tap/opencode-v2
+brew-bump() {
+	emulate -L zsh
+	setopt err_return pipe_fail
+
+	local flake="${SYSTEM_FLAKE:-/etc/nix-darwin}"
+	local envfile=~/.homebrew/brew.env
+	local name tap input
+	local -a inputs
+
+	if (( ! $# )); then
+		echo "usage: brew-bump <formula or cask>..." >&2
+		return 1
+	fi
+
+	# the tap each app comes from: qualified names say it, installed casks are homebrew/cask
+	for name in "$@"; do
+		if [[ "$name" == */*/* ]]; then
+			tap="${name%/*}"
+		elif brew list --cask "$name" &>/dev/null; then
+			tap=homebrew/cask
+		else
+			tap=homebrew/core
+		fi
+
+		# the flake input pinning that tap, matched by its github owner and repo
+		input=$(jq -r --arg owner "${tap%%/*}" --arg repo "homebrew-${tap#*/}" '
+			.nodes as $nodes | .nodes[.root].inputs | to_entries[]
+			| select($nodes[.value].original | (.owner | ascii_downcase) == $owner and .repo == $repo)
+			| .key' "$flake/flake.lock")
+		if [[ -z "$input" ]]; then
+			echo "brew-bump: no pinned input for tap $tap ($name)" >&2
+			return 1
+		fi
+		inputs+=("$input")
+	done
+
+	nix flake update "${(u)inputs[@]}" --flake "$flake"
+
+	# brew bundle reads brew.env as the user, so this keeps the switch from upgrading anything
+	mkdir -p "${envfile:h}"
+	print HOMEBREW_BUNDLE_NO_UPGRADE=1 >>"$envfile"
+	{
+		sudo darwin-rebuild switch --flake "$flake"
+	} always {
+		local -a lines=(${(f)"$(<"$envfile")"})
+		lines=("${(@)lines:#HOMEBREW_BUNDLE_NO_UPGRADE=1}")
+		if (( ${#lines} )); then
+			print -rl -- "${lines[@]}" >"$envfile"
+		else
+			rm -f "$envfile"
+		fi
+	}
+
+	brew upgrade "$@"
+}
