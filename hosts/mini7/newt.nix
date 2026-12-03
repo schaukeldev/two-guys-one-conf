@@ -29,6 +29,18 @@
           auth.sso-enabled = true;
         };
       };
+
+      # Nur über den Pangolin-Client erreichbar, keine öffentliche URL.
+      # Unterwegs wie zu Hause: http://192.168.178.95:9120
+      private-resources = {
+        komodo = {
+          name = "Komodo";
+          mode = "host";
+          destination = "192.168.178.95";
+          tcp-ports = "9120";
+          disable-icmp = true;
+        };
+      };
     };
   };
 }
