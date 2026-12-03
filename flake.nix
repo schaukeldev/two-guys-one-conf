@@ -13,7 +13,7 @@
     # homebrew itself, a release tag so it reports its version. homebrew-core needs a recent
     # brew, so the update-flake workflow moves this to the latest release along with the taps
     brew-src = {
-      url = "github:Homebrew/brew/7.0.18";
+      url = "github:Homebrew/brew/7.0.19";
       flake = false;
     };
 
