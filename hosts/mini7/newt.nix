@@ -1,18 +1,20 @@
 # Newt: Tunnel von mini7 zum Pangolin-VPS (pangolin.b60.dev).
 # Baut die Verbindung nach außen auf, auf der Fritzbox muss kein Port offen sein.
 let
-  # Öffentliche Subdomain hinter dem Pangolin-Login (SSO), Ziel auf mini7 selbst.
+  # Öffentliche Subdomain hinter dem Pangolin-Login (SSO).
+  # Ziel ist standardmäßig mini7 selbst, sonst ein Gerät im LAN.
   webWithSso = {
     name,
     domain,
     port,
+    host ? "localhost",
   }: {
     inherit name;
     mode = "http";
     full-domain = domain;
     targets = [
       {
-        hostname = "localhost";
+        hostname = host;
         method = "http";
         inherit port;
       }
@@ -45,6 +47,15 @@ in {
         name = "Komodo";
         domain = "komodo.b60.dev";
         port = 9120;
+      };
+
+      # Home Assistant OS auf dem Raspberry Pi (IP in der Fritzbox fest vergeben).
+      # HA braucht dafür mini7 (192.168.178.95) in http.trusted_proxies.
+      homeassistant = webWithSso {
+        name = "Home Assistant";
+        domain = "ha.b60.dev";
+        host = "192.168.178.29";
+        port = 8123;
       };
     };
   };
