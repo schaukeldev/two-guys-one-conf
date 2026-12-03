@@ -64,5 +64,18 @@ in {
         port = 8123;
       };
     };
+
+    # Nur mit verbundenem Pangolin-Client erreichbar, keine öffentliche URL.
+    # Für die HA-App: überall http://192.168.178.29:8123 (zu Hause direkt,
+    # unterwegs durch den Tunnel). Ohne Rollen: nur Admins.
+    blueprint.private-resources = {
+      homeassistant-lan = {
+        name = "Home Assistant (App)";
+        mode = "host";
+        destination = "192.168.178.29";
+        tcp-ports = "8123";
+        disable-icmp = true;
+      };
+    };
   };
 }
