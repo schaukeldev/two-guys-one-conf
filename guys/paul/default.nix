@@ -63,6 +63,7 @@
       "obsidian"
       "omniwm"
       "openlogi"
+      "pangolin"
       "prismlauncher"
       "raspberry-pi-imager"
       "raycast"
