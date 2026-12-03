@@ -108,7 +108,8 @@ for m4-mini, see the manual steps at the top of `hosts/m4-mini/default.nix`.
 3. put the secrets the config expects in place
    - lserver: samba credentials in `/etc/nixos/hosts/lserver/smb-secrets` (gitignored)
    - mini7: restic password in `/etc/restic-password`, and a `qnap-restic` host in
-     `/root/.ssh/config`
+     `/root/.ssh/config`, and the newt credentials in `/etc/newt.env`
+     (`NEWT_ID=...` and `NEWT_SECRET=...`, mode 600, from the mini7 site in pangolin)
 
 4. first switch
 

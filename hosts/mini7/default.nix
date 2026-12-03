@@ -2,6 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     ./restic.nix
+    ./newt.nix
   ];
 
   my.username = "p";
