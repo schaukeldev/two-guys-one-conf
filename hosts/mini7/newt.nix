@@ -31,14 +31,16 @@
       };
 
       # Nur über den Pangolin-Client erreichbar, keine öffentliche URL.
-      # Unterwegs wie zu Hause: http://192.168.178.95:9120
+      # Mit verbundenem Client: https://komodo.b60.dev
       private-resources = {
         komodo = {
           name = "Komodo";
-          mode = "host";
+          mode = "http";
+          full-domain = "komodo.b60.dev";
+          ssl = true;
+          scheme = "http";
           destination = "192.168.178.95";
-          tcp-ports = "9120";
-          disable-icmp = true;
+          destination-port = 9120;
         };
       };
     };
