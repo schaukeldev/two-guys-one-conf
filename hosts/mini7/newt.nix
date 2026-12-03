@@ -8,6 +8,8 @@ let
     domain,
     port,
     host ? "localhost",
+    # Rollen mit Zugriff; leer = nur Admins (Admin hat immer Zugriff)
+    roles ? [],
   }: {
     inherit name;
     mode = "http";
@@ -19,7 +21,10 @@ let
         inherit port;
       }
     ];
-    auth.sso-enabled = true;
+    auth = {
+      sso-enabled = true;
+      sso-roles = roles;
+    };
   };
 in {
   services.newt = {
@@ -39,10 +44,10 @@ in {
         name = "Paperless";
         domain = "paperless.b60.dev";
         port = 8000;
+        roles = ["Member"];
       };
 
-      # Komodo hat über docker.sock root auf mini7: in Pangolin nur dem
-      # eigenen Account Zugriff geben und 2FA aktiv lassen.
+      # Nur Admins: Komodo hat über docker.sock root auf mini7.
       komodo = webWithSso {
         name = "Komodo";
         domain = "komodo.b60.dev";
@@ -51,6 +56,7 @@ in {
 
       # Home Assistant OS auf dem Raspberry Pi (IP in der Fritzbox fest vergeben).
       # HA braucht dafür mini7 (192.168.178.95) in http.trusted_proxies.
+      # Nur Admins.
       homeassistant = webWithSso {
         name = "Home Assistant";
         domain = "ha.b60.dev";
