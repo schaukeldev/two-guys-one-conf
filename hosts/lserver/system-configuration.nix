@@ -79,6 +79,8 @@ in {
         "map to guest" = "bad user";
         "dfree command" = "${dfreeScript}";
         "dfree cache time" = "60";
+        # create mask strips the x bit, so without this windows can't run .exe files
+        "acl allow execute always" = "yes";
       };
       home = {
         path = config.my.home;
