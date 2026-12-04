@@ -47,13 +47,6 @@ in {
         roles = ["Member"];
       };
 
-      # Nur Admins: Komodo hat über docker.sock root auf mini7.
-      komodo = webWithSso {
-        name = "Komodo";
-        domain = "komodo.b60.dev";
-        port = 9120;
-      };
-
       # Home Assistant OS auf dem Raspberry Pi (IP in der Fritzbox fest vergeben).
       # HA braucht dafür mini7 (192.168.178.95) in http.trusted_proxies.
       # Nur Admins.
@@ -66,14 +59,36 @@ in {
     };
 
     # Nur mit verbundenem Pangolin-Client erreichbar, keine öffentliche URL.
-    # Für die HA-App: überall http://192.168.178.29:8123 (zu Hause direkt,
-    # unterwegs durch den Tunnel). Ohne Rollen: nur Admins.
+    # Ohne Rollen: nur Admins.
     blueprint.private-resources = {
+      # Komodo hat über docker.sock root auf mini7: keine öffentliche URL,
+      # nur mit Client unter https://komodo.b60.dev.
+      komodo = {
+        name = "Komodo";
+        mode = "http";
+        full-domain = "komodo.b60.dev";
+        ssl = true;
+        scheme = "http";
+        destination = "192.168.178.95";
+        destination-port = 9120;
+      };
+
+      # Für die HA-App: überall http://192.168.178.29:8123 (zu Hause direkt,
+      # unterwegs durch den Tunnel).
       homeassistant-lan = {
         name = "Home Assistant (App)";
         mode = "host";
         destination = "192.168.178.29";
         tcp-ports = "8123";
+        disable-icmp = true;
+      };
+
+      # SSH auf mini7 selbst: unterwegs wie zu Hause `ssh mini7`.
+      mini7-ssh = {
+        name = "mini7 SSH";
+        mode = "host";
+        destination = "192.168.178.95";
+        tcp-ports = "22";
         disable-icmp = true;
       };
     };
