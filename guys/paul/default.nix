@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   isDarwin,
   ...
 }:
@@ -19,6 +20,9 @@
   };
 }
 // lib.optionalAttrs isDarwin {
+  # cli client, unlike the pangolin app it needs no system extension
+  environment.systemPackages = [pkgs.pangolin-cli];
+
   homebrew = {
     masApps = {
       Xcode = 497799835;
