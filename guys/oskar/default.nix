@@ -41,7 +41,6 @@
       "mkcert" # Create locally-trusted development certificates
       "mole" # Mac cleaner
       "opensc" # Tools and libraries for smart cards
-      "ruby"
       "xcodegen"
     ];
     casks = [
