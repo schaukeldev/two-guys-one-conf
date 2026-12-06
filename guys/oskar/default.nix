@@ -38,6 +38,7 @@
       "cmake"
       "dfu-util" # USB programmer
       "esptool" # ESP8266 and ESP32 serial bootloader utility
+      "mkcert" # Create locally-trusted development certificates
       "mole" # Mac cleaner
       "opensc" # Tools and libraries for smart cards
       "ruby"
