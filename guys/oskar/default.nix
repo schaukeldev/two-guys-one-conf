@@ -44,6 +44,7 @@
       "xcodegen"
     ];
     casks = [
+      "66hex/frame/frame"
       "android-platform-tools"
       "android-studio"
       "audacity"
@@ -77,6 +78,7 @@
       "raycast"
       "readdle-spark"
       "rectangle-pro"
+      "rustdesk"
       "saffsanity/sill/sill"
       "spotify"
       "stats"

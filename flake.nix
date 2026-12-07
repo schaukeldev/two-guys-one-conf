@@ -19,12 +19,17 @@
 
     # homebrew taps, pinned so every machine installs the same versions.
     # any non-flake "github:owner/homebrew-*" input is picked up as a tap by modules/homebrew.nix
+    # tap names are lowercased, so "owner/tap/name" brews and casks must be written in lowercase
     homebrew-core = {
       url = "github:homebrew/homebrew-core";
       flake = false;
     };
     homebrew-cask = {
       url = "github:homebrew/homebrew-cask";
+      flake = false;
+    };
+    tap-66hex-frame = {
+      url = "github:66HEX/homebrew-frame";
       flake = false;
     };
     tap-anomalyco-tap = {

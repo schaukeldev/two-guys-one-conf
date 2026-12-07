@@ -135,11 +135,28 @@
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
+        "tap-66hex-frame": "tap-66hex-frame",
         "tap-anomalyco-tap": "tap-anomalyco-tap",
         "tap-mhaeuser-mhaeuser": "tap-mhaeuser-mhaeuser",
         "tap-nikitabobko-tap": "tap-nikitabobko-tap",
         "tap-saffsanity-sill": "tap-saffsanity-sill",
         "tap-tinygo-org-tools": "tap-tinygo-org-tools"
+      }
+    },
+    "tap-66hex-frame": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795295935,
+        "narHash": "sha256-/NtbVye8jybKEvvlZbWatnmWL9msK33mLVY4gKXSX2Y=",
+        "owner": "66HEX",
+        "repo": "homebrew-frame",
+        "rev": "e3e15b1f2405518a4f3f535b73a31ba58eb5aaa0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "66HEX",
+        "repo": "homebrew-frame",
+        "type": "github"
       }
     },
     "tap-anomalyco-tap": {

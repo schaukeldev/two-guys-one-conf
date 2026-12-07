@@ -31,6 +31,7 @@
   thirdPartyTaps = lib.subtractLists officialTaps (lib.attrNames tapInputs);
 
   # "owner/tap/name" brews and casks name their tap, which must be pinned too
+  # tapInputs keys are lowercased but this takes the entry as written, so entries must be lowercase
   tapOf = name: let
     parts = lib.splitString "/" name;
   in
