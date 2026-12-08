@@ -13,6 +13,7 @@
 {
   config,
   host,
+  lib,
   pkgs,
   ...
 }: let
@@ -151,6 +152,20 @@ in {
     StandardOutPath = "${logDir}/novnc.out.log";
     StandardErrorPath = "${logDir}/novnc.err.log";
   };
+
+  # - code signing -----------------------------------------------------------------------
+
+  # apple's wwdr g3 intermediate, which issues apple development/distribution certificates.
+  # macos doesn't ship it (xcode adds it when signing in with an apple id), and without it a
+  # signing identity counts as invalid: the ci ipa job's find-identity found 0 valid. in the
+  # system keychain it covers the runner and everyone signing in xcode on this box.
+  # sha-1 06EC0659..., valid until 2030
+  system.activationScripts.postActivation.text = lib.mkAfter ''
+    if ! security find-certificate -a -Z /Library/Keychains/System.keychain | grep -q 06EC06599F4ED0027CC58956B4D3AC1255114F35; then
+      echo "adding apple wwdr g3 intermediate to the system keychain..." >&2
+      security add-certificates -k /Library/Keychains/System.keychain ${./certs/apple-wwdr-g3.pem}
+    fi
+  '';
 
   # - nix store --------------------------------------------------------------------------
 
