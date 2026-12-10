@@ -57,6 +57,37 @@ in {
         roles = ["Member"];
       };
 
+      # Vaultwarden, im Komodo-Stack auf 127.0.0.1:8222. Absichtlich OHNE
+      # Pangolin-Login: die Bitwarden-Apps können weder SSO noch PIN, und der
+      # Tresor ist Ende-zu-Ende verschlüsselt. /admin ist von außen gesperrt.
+      vaultwarden = {
+        name = "Vaultwarden";
+        mode = "http";
+        full-domain = "fortnitevault.b60.dev";
+        targets = [
+          {
+            hostname = "localhost";
+            method = "http";
+            port = 8222;
+          }
+        ];
+        auth.sso-enabled = false;
+        rules = [
+          {
+            action = "deny";
+            match = "path";
+            value = "/admin";
+            priority = 1;
+          }
+          {
+            action = "deny";
+            match = "path";
+            value = "/admin/*";
+            priority = 2;
+          }
+        ];
+      };
+
       # Pingvin Share (share.b60.dev) steht absichtlich NICHT hier, sondern nur
       # in der Pangolin-UI: sie hat einen PIN, und jedes Anwenden des Blueprints
       # löscht einen PIN, der nicht im (öffentlichen) Blueprint steht.
@@ -70,20 +101,29 @@ in {
         host = "192.168.178.29";
         port = 8123;
       };
+
+      # Pi-hole-Weboberfläche, im Komodo-Stack auf 127.0.0.1:3052.
+      # DNS (Port 53) bleibt im LAN offen. Nur Admins.
+      pihole = webWithSso {
+        name = "Pi-hole";
+        domain = "pihole.b60.dev";
+        port = 3052;
+      };
     };
 
     # Nur mit verbundenem Pangolin-Client erreichbar, keine öffentliche URL.
     # Ohne Rollen: nur Admins.
     blueprint.private-resources = {
       # Komodo hat über docker.sock root auf mini7: keine öffentliche URL,
-      # nur mit Client unter https://komodo.b60.dev.
+      # nur mit Client unter https://komodo.b60.dev. Port 9120 hängt nur an
+      # localhost, also auch zu Hause nur mit Client.
       komodo = {
         name = "Komodo";
         mode = "http";
         full-domain = "komodo.b60.dev";
         ssl = true;
         scheme = "http";
-        destination = "192.168.178.95";
+        destination = "127.0.0.1";
         destination-port = 9120;
       };
 
