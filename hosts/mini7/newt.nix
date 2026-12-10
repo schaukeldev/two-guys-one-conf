@@ -123,13 +123,13 @@ in {
         port = 8085;
       };
 
-      # Homarr-Dashboard, im Komodo-Stack auf 127.0.0.1:7575.
-      # Board in Homarr öffentlich: Ansehen mit Pangolin-SSO, Bearbeiten
-      # zusätzlich mit Homarr-Login. Darum nie PIN, Share-Link oder Bypass.
-      homarr = webWithSso {
+      # Homepage-Dashboard, im Komodo-Stack auf 127.0.0.1:3010.
+      # Kein eigener Login: Zugang nur über Pangolin-SSO. Darum nie PIN,
+      # Share-Link oder Bypass-Regel.
+      homepage = webWithSso {
         name = "Dashboard";
         domain = "home.b60.dev";
-        port = 7575;
+        port = 3010;
         roles = ["Member"];
       };
 
