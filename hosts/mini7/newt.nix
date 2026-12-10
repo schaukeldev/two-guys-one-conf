@@ -47,14 +47,19 @@ in {
         roles = ["Member"];
       };
 
-      # Pingvin Share X, im Komodo-Stack auf 127.0.0.1:3000.
-      # Admins per SSO; für andere den PIN-Code in der Pangolin-UI an der
-      # Ressource festlegen (bewusst nicht hier, das Repo ist öffentlich).
-      pingvin-share = webWithSso {
-        name = "Pingvin Share";
-        domain = "share.b60.dev";
-        port = 3000;
+      # Mail Profiler, im Komodo-Stack auf 127.0.0.1:3001.
+      # Login per Pangolin-Header (Remote-Email): an dieser Ressource darum
+      # NUR SSO, nie PIN, Passwort, Share-Link oder Bypass-Regel.
+      mail-profiler = webWithSso {
+        name = "Mail Profiler";
+        domain = "mail-setup.b60.dev";
+        port = 3001;
+        roles = ["Member"];
       };
+
+      # Pingvin Share (share.b60.dev) steht absichtlich NICHT hier, sondern nur
+      # in der Pangolin-UI: sie hat einen PIN, und jedes Anwenden des Blueprints
+      # löscht einen PIN, der nicht im (öffentlichen) Blueprint steht.
 
       # Home Assistant OS auf dem Raspberry Pi (IP in der Fritzbox fest vergeben).
       # HA braucht dafür mini7 (192.168.178.95) in http.trusted_proxies.
