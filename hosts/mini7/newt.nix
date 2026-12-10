@@ -123,6 +123,16 @@ in {
         port = 8085;
       };
 
+      # Homarr-Dashboard, im Komodo-Stack auf 127.0.0.1:7575.
+      # Board in Homarr öffentlich: Ansehen mit Pangolin-SSO, Bearbeiten
+      # zusätzlich mit Homarr-Login. Darum nie PIN, Share-Link oder Bypass.
+      homarr = webWithSso {
+        name = "Dashboard";
+        domain = "home.b60.dev";
+        port = 7575;
+        roles = ["Member"];
+      };
+
       # Pi-hole-Weboberfläche, im Komodo-Stack auf 127.0.0.1:3052.
       # DNS (Port 53) bleibt im LAN offen. Nur Admins.
       pihole = webWithSso {
