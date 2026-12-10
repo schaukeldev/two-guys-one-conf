@@ -126,7 +126,9 @@ in {
       # Homepage-Dashboard, im Komodo-Stack auf 127.0.0.1:3010.
       # Kein eigener Login: Zugang nur über Pangolin-SSO. Darum nie PIN,
       # Share-Link oder Bypass-Regel.
-      homepage = webWithSso {
+      # Schlüssel bleibt "homarr" (frühere Ressource): ein neuer Schlüssel
+      # legte eine zweite Ressource mit derselben Domain an.
+      homarr = webWithSso {
         name = "Dashboard";
         domain = "home.b60.dev";
         port = 3010;
