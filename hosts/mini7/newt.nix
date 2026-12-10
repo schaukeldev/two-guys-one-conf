@@ -39,6 +39,17 @@ in {
 
     # Ressourcen deklarativ; Newt legt sie beim Verbinden in Pangolin an.
     blueprint.public-resources = {
+      # Komodo, im eigenen Compose (/srv/komodo) auf 127.0.0.1:9120.
+      # Komodo hat über docker.sock root auf mini7: darum nur Admins per SSO,
+      # dahinter zusätzlich der Komodo-Login (Registrierung aus). Nie PIN,
+      # Passwort, Share-Link oder Bypass-Regel. API-Zugriff (MCP) per
+      # SSH-Tunnel auf localhost:9120, nicht über diese URL.
+      komodo = webWithSso {
+        name = "Komodo";
+        domain = "komodo.b60.dev";
+        port = 9120;
+      };
+
       # im Komodo-Stack auf 127.0.0.1:8000 veröffentlicht
       paperless = webWithSso {
         name = "Paperless";
@@ -114,19 +125,6 @@ in {
     # Nur mit verbundenem Pangolin-Client erreichbar, keine öffentliche URL.
     # Ohne Rollen: nur Admins.
     blueprint.private-resources = {
-      # Komodo hat über docker.sock root auf mini7: keine öffentliche URL,
-      # nur mit Client unter https://komodo.b60.dev. Port 9120 hängt nur an
-      # localhost, also auch zu Hause nur mit Client.
-      komodo = {
-        name = "Komodo";
-        mode = "http";
-        full-domain = "komodo.b60.dev";
-        ssl = true;
-        scheme = "http";
-        destination = "127.0.0.1";
-        destination-port = 9120;
-      };
-
       # Für die HA-App: überall http://192.168.178.29:8123 (zu Hause direkt,
       # unterwegs durch den Tunnel).
       homeassistant-lan = {
