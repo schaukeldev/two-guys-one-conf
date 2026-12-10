@@ -113,6 +113,16 @@ in {
         port = 8123;
       };
 
+      # FileBrowser Quantum, im Komodo-Stack auf 127.0.0.1:8085.
+      # Login per Pangolin-Header (Remote-User): an dieser Ressource darum
+      # NUR SSO, nie PIN, Passwort, Share-Link oder Bypass-Regel.
+      # Nur Admins; für Member roles = ["Member"] setzen.
+      filebrowser = webWithSso {
+        name = "Dateien";
+        domain = "files.b60.dev";
+        port = 8085;
+      };
+
       # Pi-hole-Weboberfläche, im Komodo-Stack auf 127.0.0.1:3052.
       # DNS (Port 53) bleibt im LAN offen. Nur Admins.
       pihole = webWithSso {
