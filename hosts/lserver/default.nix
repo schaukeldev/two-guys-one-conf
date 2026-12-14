@@ -11,6 +11,11 @@
   networking.firewall.enable = false;
   networking.networkmanager.settings.connection."ipv6.addr-gen-mode" = 0;
 
+  # no ipv6 privacy addresses: hbbs answers udp 21116 from the kernel-preferred source,
+  # which would be a temporary address instead of the stable one in the AAAA record
+  networking.tempAddresses = "disabled";
+  networking.networkmanager.settings.connection."ipv6.ip6-privacy" = 0;
+
   environment.systemPackages = with pkgs; [
     caddy
     lm_sensors
