@@ -172,6 +172,8 @@ in {
   };
 
   # - firewall -------------------------------------------------------------------------------
-  # pangolin's gerbil: wireguard for newt sites and pangolin clients
-  networking.firewall.allowedUDPPorts = [51820 21820];
+  # pangolin runs on the host network (see the pangolin stack in schaukeldev/komodo), so this
+  # firewall is what keeps its internal ports private. open: gerbil's wireguard for newt sites
+  # and pangolin clients, and traefik's http3 (tcp 80/443 are in default.nix)
+  networking.firewall.allowedUDPPorts = [51820 21820 443];
 }
