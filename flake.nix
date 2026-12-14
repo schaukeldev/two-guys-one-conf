@@ -86,20 +86,21 @@
 
     mkNixos = {
       host,
-      guy,
+      guy ? null,
     }:
       nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit self host guy inputs;
           isDarwin = false;
         };
-        modules = [
-          ./guys/${guy}/default.nix
-          ./modules/common.nix
-          ./modules/nixos.nix
-          home-manager.nixosModules.home-manager
-          ./hosts/${host}/default.nix
-        ];
+        modules =
+          nixpkgs.lib.optional (guy != null) ./guys/${guy}/default.nix
+          ++ [
+            ./modules/common.nix
+            ./modules/nixos.nix
+            home-manager.nixosModules.home-manager
+            ./hosts/${host}/default.nix
+          ];
       };
   in {
     # nix fmt
@@ -120,6 +121,7 @@
     nixosConfigurations = builtins.mapAttrs (host: guy: mkNixos {inherit host guy;}) {
       lserver = "oskar";
       mini7 = "paul";
+      schaukelserver = null;
     };
   };
 }
