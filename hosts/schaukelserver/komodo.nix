@@ -160,8 +160,9 @@ in {
     after = ["docker.service" "docker-komodo-core.service" "network-online.target"];
     wants = ["network-online.target"];
     requires = ["docker.service"];
-    # stacks run git, docker compose and sops in pre_deploy
-    path = with pkgs; [bash coreutils docker docker-compose git sops];
+    # stacks run git, docker compose and sops in pre_deploy. periphery checks for git with
+    # `which git`, so which is needed too
+    path = with pkgs; [bash coreutils docker docker-compose git sops which];
     environment.SOPS_AGE_SSH_PRIVATE_KEY_FILE = "/etc/ssh/ssh_host_ed25519_key";
     serviceConfig = {
       ExecStart = "${pkgs.komodo}/bin/periphery --config-path ${peripheryConfig}";
