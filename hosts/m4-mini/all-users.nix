@@ -41,7 +41,7 @@
 
   # - dotfiles ---------------------------------------------------------------------------
 
-  dotfiles = "${config.environment.variables.TUCKR_HOME}/Configs";
+  dotfiles = "${config.environment.variables.TUCKR_HOME}/dotfiles/Configs";
 
   # o's .zshrc only adds o's ssh hosts before sourcing the shared one
   zshrc = pkgs.writeText "zshrc" ''

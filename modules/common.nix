@@ -112,7 +112,8 @@ in {
     };
 
     environment.variables = {
-      TUCKR_HOME = "${repoDir}/dotfiles";
+      # tuckr looks for a "dotfiles" directory in here
+      TUCKR_HOME = repoDir;
       # used by the r alias, the host name doesn't match the flake attribute on every host
       SYSTEM_FLAKE = "${repoDir}#${host}";
     };
