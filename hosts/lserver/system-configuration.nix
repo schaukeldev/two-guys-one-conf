@@ -26,36 +26,8 @@ in {
       fsType = "ext4";
       options = ["nofail" "x-systemd.device-timeout=30s"];
     };
-    "/media/hserver-home" = {
-      device = "//hserver/o";
-      fsType = "cifs";
-      options = [
-        "${automountOpts},credentials=/etc/nixos/hosts/lserver/smb-secrets,${owner}"
-      ];
-    };
-    "/media/hserver-2TB" = {
-      device = "//hserver/2TB-SPINNINGRUST";
-      fsType = "cifs";
-      options = [
-        "${automountOpts},credentials=/etc/nixos/hosts/lserver/smb-secrets,${owner}"
-      ];
-    };
-    "/media/hserver-1TB-SSD" = {
-      device = "//hserver/1TB-SSD";
-      fsType = "cifs";
-      options = [
-        "${automountOpts},credentials=/etc/nixos/hosts/lserver/smb-secrets,${owner}"
-      ];
-    };
-    "/media/hserver-tk2tb" = {
-      device = "//hserver/TK-2TB";
-      fsType = "cifs";
-      options = [
-        "${automountOpts},credentials=/etc/nixos/hosts/lserver/smb-secrets,${owner}"
-      ];
-    };
-    "/media/hserver-paperless" = {
-      device = "//hserver/paperless";
+    "/media/hserver" = {
+      device = "//192.168.21.100/media";
       fsType = "cifs";
       options = [
         "${automountOpts},credentials=/etc/nixos/hosts/lserver/smb-secrets,${owner}"
