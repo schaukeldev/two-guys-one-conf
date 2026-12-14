@@ -82,7 +82,8 @@ in {
     "d ${keyDir} 0700 root root -"
     "d ${rootDir}/backups 0700 root root -"
     "d ${rootDir}/postgres 0700 root root -"
-    "d ${rootDir}/ferretdb 0700 root root -"
+    # ferretdb runs as 1000:1000 inside its container
+    "d ${rootDir}/ferretdb 0700 1000 1000 -"
     "d ${volumesDir} 0755 root root -"
   ];
 
