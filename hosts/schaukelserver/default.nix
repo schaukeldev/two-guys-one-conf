@@ -1,6 +1,6 @@
 # hetzner cloud vps (x86), shared by paul and oskar. has no guy, so everything a guy would set
 # lives here: one shared account that both guys' ssh keys log in to, no git identity (commits
-# made on this box are unsigned) and only the shared dotfiles.
+# made on this box are unsigned) and the shared dotfiles plus the "server" tuckr target.
 {lib, ...}: {
   imports = [
     ./hardware-configuration.nix
@@ -10,6 +10,9 @@
   my.ssh.authorizedKeys = import ../../guys/oskar/ssh-keys.nix ++ import ../../guys/paul/ssh-keys.nix;
 
   networking.hostName = "schaukelserver";
+
+  # dotfiles for shared servers, only a .zshrc that loads the shared zsh config
+  environment.variables.TUCKR_CUSTOM_TARGETS = "server";
 
   # - network ----------------------------------------------------------------------------
 
