@@ -4,6 +4,7 @@
 {lib, ...}: {
   imports = [
     ./hardware-configuration.nix
+    ./komodo.nix
   ];
 
   my.username = "schaukel";

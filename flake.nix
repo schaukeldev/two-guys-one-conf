@@ -9,6 +9,9 @@
     nix-homebrew.inputs.brew-src.follows = "brew-src";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    # encrypted secrets, decrypted on activation. only imported by hosts that use it
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
     # homebrew itself, a release tag so it reports its version. homebrew-core needs a recent
     # brew, so the update-flake workflow moves this to the latest release along with the taps
