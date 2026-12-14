@@ -11,16 +11,6 @@
 
   networking.hostName = "schaukelserver";
 
-  # - boot -------------------------------------------------------------------------------
-
-  # hetzner cloud boots x86 vms through legacy bios, not uefi
-  boot.loader.systemd-boot.enable = lib.mkForce false;
-  boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
-  boot.loader.grub = {
-    enable = true;
-    device = "/dev/sda";
-  };
-
   # - network ----------------------------------------------------------------------------
 
   # static addresses through systemd-networkd instead of networkmanager. hetzner routes the
