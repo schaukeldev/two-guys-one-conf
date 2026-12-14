@@ -81,7 +81,9 @@ in {
     "d ${rootDir} 0750 root root -"
     "d ${keyDir} 0700 root root -"
     "d ${rootDir}/backups 0700 root root -"
-    "d ${rootDir}/postgres 0700 root root -"
+    # postgres runs as 999:999 inside its container. tmpfiles adjusts owners on every
+    # switch, so these must match the containers or they lose access to their data
+    "d ${rootDir}/postgres 0700 999 999 -"
     # ferretdb runs as 1000:1000 inside its container
     "d ${rootDir}/ferretdb 0700 1000 1000 -"
     "d ${volumesDir} 0755 root root -"
