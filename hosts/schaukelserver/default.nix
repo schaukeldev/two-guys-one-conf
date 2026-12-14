@@ -56,6 +56,15 @@
   # ssh is opened by services.openssh, 80/443 for a reverse proxy
   networking.firewall.allowedTCPPorts = [80 443];
 
+  # 1 gb of ram isn't enough to evaluate this flake. created by hand before the install, which
+  # needed it too
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 4 * 1024;
+    }
+  ];
+
   # the nixos release the server was installed with, don't bump it afterwards
-  system.stateVersion = "26.11";
+  system.stateVersion = "26.05";
 }
