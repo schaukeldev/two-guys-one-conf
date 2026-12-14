@@ -157,6 +157,21 @@ in {
         disable-icmp = true;
       };
 
+      # Paperless unter derselben Domain wie die öffentliche Ressource:
+      # Mit verbundenem Client (und Zugriff) löst der Client
+      # paperless.b60.dev privat auf, Newt beendet TLS auf mini7 und schickt
+      # Remote-User mit, also kein Pangolin-Login-Fenster. Ohne Client greift
+      # weiter die öffentliche SSO-Ressource. Nur Admins.
+      paperless-private = {
+        name = "Paperless (privat)";
+        mode = "http";
+        full-domain = "paperless.b60.dev";
+        destination = "127.0.0.1";
+        destination-port = 8000;
+        scheme = "http";
+        ssl = true;
+      };
+
       # SSH auf mini7 selbst: unterwegs wie zu Hause `ssh mini7`.
       mini7-ssh = {
         name = "mini7 SSH";
