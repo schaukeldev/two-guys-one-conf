@@ -9,6 +9,9 @@
     nix-homebrew.inputs.brew-src.follows = "brew-src";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    # encrypted secrets, decrypted on activation. only imported by hosts that use it
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
     # homebrew itself, a release tag so it reports its version. homebrew-core needs a recent
     # brew, so the update-flake workflow moves this to the latest release along with the taps
@@ -86,20 +89,21 @@
 
     mkNixos = {
       host,
-      guy,
+      guy ? null,
     }:
       nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit self host guy inputs;
           isDarwin = false;
         };
-        modules = [
-          ./guys/${guy}/default.nix
-          ./modules/common.nix
-          ./modules/nixos.nix
-          home-manager.nixosModules.home-manager
-          ./hosts/${host}/default.nix
-        ];
+        modules =
+          nixpkgs.lib.optional (guy != null) ./guys/${guy}/default.nix
+          ++ [
+            ./modules/common.nix
+            ./modules/nixos.nix
+            home-manager.nixosModules.home-manager
+            ./hosts/${host}/default.nix
+          ];
       };
   in {
     # nix fmt
@@ -120,6 +124,7 @@
     nixosConfigurations = builtins.mapAttrs (host: guy: mkNixos {inherit host guy;}) {
       lserver = "oskar";
       mini7 = "paul";
+      schaukelserver = null;
     };
   };
 }

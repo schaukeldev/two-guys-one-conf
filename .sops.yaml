@@ -1,0 +1,25 @@
+# who can decrypt which sops file. guys' keys are the ssh keys from guys/*/ssh-keys.nix
+# (sops decrypts with ~/.ssh/id_ed25519 or id_rsa), hosts use their ssh host key converted
+# with ssh-to-age, which is what sops-nix decrypts with.
+# after changing keys: sops updatekeys <file>
+keys:
+  - &paul_0 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKwq7BEz4SXNwz5gAt9mtmNz6zGV/lJ8b9CUtxS/X7yb
+  - &paul_1 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAANYKheY8aMzH8VDM2TbInbXgnAKU71TncoAFor0vwE
+  - &paul_2 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM6wn+iWK/JyFd6t5RICT2G7jPF5WnknGBcK5JKXYvUT
+  - &oskar_0 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCn75kBDz7/E92HNrgITF1rGQvoKIL9kZfECCEgNKaCtoTxr10L/TO1Uvq8LZMdxL3HIYO6PGJKzuYIsfEvN7Bx/PG0FXU7QWge0H0j3jCjgWx5p7RPwH76omIIryz0V7Vt+xPFJeGykiW0qmuHl8zK/uxVtHN/cVW+ukmpQ6ztmnRJ9HrGiYIOuOfNgnVr7J6i7lYv8kL+0l7gmBABnMIQk+7cIntgd54jroAdvcPQpja8pO6uki5Eh9XJrAmo/nW9KTjRSx+DtxuQny5lh7jZlwmKZtkIyV6MgoeWopDDWl69BmCzbRDh8GpnkHlCP09WGi6XMFQSGgmOIOhokE+D
+  - &oskar_1 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGYlfzHsYEWnzrrdM4t8GC9uA8SIIvjtieZEmIbw/yNn
+  - &oskar_2 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKoiophA8kvDCGunKUiRX91opLWPoNUi+LIsVv+bCmz2
+  - &oskar_3 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN1Z1+udAEvwovjH5/0Mqzrg/iC10+A9KMl2rssjglLB
+  - &host_schaukelserver age1fpx8vjpgqrqktfj3u789wy4wg5fydxagkvldgfkrqdrafnmhtqvq3dugmq
+creation_rules:
+  - path_regex: hosts/schaukelserver/secrets\.yaml$
+    key_groups:
+      - age:
+          - *paul_0
+          - *paul_1
+          - *paul_2
+          - *oskar_0
+          - *oskar_1
+          - *oskar_2
+          - *oskar_3
+          - *host_schaukelserver
