@@ -73,6 +73,7 @@
       "obs"
       "obsidian"
       "opencode-desktop"
+      "openscad@snapshot"
       "prismlauncher"
       "raspberry-pi-imager"
       "raycast"
