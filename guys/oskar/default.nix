@@ -62,6 +62,7 @@
       "displaylink"
       "docker-desktop"
       "finicky"
+      "fluxer"
       "handy"
       "home-assistant"
       "iina" # video player
